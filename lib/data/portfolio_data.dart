@@ -16,346 +16,337 @@ const skills = [
   'Database Design',
 ];
 
-const projects = [
+// Small helper aliases to keep the feature lists below readable.
+LocalizedText _f(String en, String ar) => LocalizedText(en: en, ar: ar);
+
+final projects = <ProjectItem>[
   ProjectItem(
-    title: LocalizedText(en: 'Next App', ar: 'نكست آب'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'Next App', ar: 'نكست آب'),
+    description: const LocalizedText(
       en: 'Mobile version of ERPNext enabling seamless access to ERP functionalities on the go.',
       ar: 'نسخة موبايل من ERPNext تُتيح الوصول إلى وظائف النظام بسهولة من أي مكان.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — end-to-end feature ownership',
       ar: 'مطور Flutter — مسؤولية كاملة عن الميزات',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Implemented real-time inventory, customer insights, and sales tracking; improved UI and app stability.',
       ar: 'تنفيذ المخزون الفوري وتحليلات العملاء ومتابعة المبيعات، مع تحسين الواجهة والاستقرار.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    features: [
+      _f('Real-time inventory management', 'إدارة المخزون في الوقت الفعلي'),
+      _f('Customer insights & analytics', 'تحليلات ورؤى العملاء'),
+      _f('Sales tracking dashboards', 'لوحات متابعة المبيعات'),
+      _f('Full ERP module access on mobile', 'الوصول الكامل لوحدات ERP على الموبايل'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
     appStoreUrl: 'https://apps.apple.com/us/app/nextapp-ecs/id6449401732',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=mobi.nextapp.next_app',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'ECS', ar: 'ECS'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'ECS', ar: 'ECS'),
+    description: const LocalizedText(
       en: 'ERPCloud.Systems\' internal ERP app that simplifies employee operations and HR management.',
       ar: 'تطبيق ERP الداخلي لشركة ERPCloud.Systems لتبسيط عمليات الموظفين وإدارة الموارد البشرية.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — full feature ownership',
       ar: 'مطور Flutter — مسؤولية كاملة عن الميزات',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Implemented task management, attendance logging, and automated timesheet tracking with admin dashboards.',
       ar: 'تنفيذ إدارة المهام وتسجيل الحضور وتتبع ساعات العمل آلياً مع لوحات تحكم للمديرين.',
     ),
-    techStack: ['Flutter', 'Dart', 'Firebase', 'REST APIs'],
+    features: [
+      _f('Task management & assignment', 'إدارة وإسناد المهام'),
+      _f('Attendance logging', 'تسجيل الحضور والانصراف'),
+      _f('Automated timesheet tracking', 'تتبع ساعات العمل آلياً'),
+      _f('Admin dashboards', 'لوحات تحكم للمديرين'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'Firebase', 'REST APIs'],
     appStoreUrl: 'https://apps.apple.com/us/app/ecs/id6740812589',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.erpcloud.systems.app',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'TRENDY Store', ar: 'ترندي ستور'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'TRENDY Store', ar: 'ترندي ستور'),
+    description: const LocalizedText(
       en: 'Fashion aggregator that syncs listings from 100+ brands with integrated order and shipping modules.',
       ar: 'تطبيق تسوق يجمع منتجات من 100+ علامة تجارية مع وحدات الطلبات والشحن.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — full feature ownership',
       ar: 'مطور Flutter — مسؤولية كاملة',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Aggregates products from 100+ fashion brands; seamless multi-brand checkout experience.',
       ar: 'تجميع منتجات من 100+ علامة تجارية وتجربة دفع متكاملة.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    features: [
+      _f('Aggregates 100+ fashion brands', 'تجميع أكثر من 100 علامة تجارية'),
+      _f('Unified multi-brand checkout', 'دفع موحّد متعدد العلامات'),
+      _f('Order management', 'إدارة الطلبات'),
+      _f('Integrated shipping modules', 'وحدات شحن متكاملة'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
     appStoreUrl: 'https://apps.apple.com/us/app/treandy/id6745932547',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'Khadamati (خدماتي)', ar: 'خدماتي'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'Khadamati (خدماتي)', ar: 'خدماتي'),
+    description: const LocalizedText(
       en: 'HR/attendance app for The Equestrian Authority of Saudi Arabia with live tracking and geofencing.',
       ar: 'تطبيق حضور وانصراف لهيئة الفروسية السعودية مع التتبع الحي والسياج الجغرافي.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — end-to-end delivery',
       ar: 'مطور Flutter — تسليم كامل',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Automated attendance for field staff via live GPS tracking and geofencing.',
       ar: 'أتمتة تسجيل الحضور للموظفين الميدانيين عبر GPS والسياج الجغرافي.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'Maps', 'Geofencing'],
+    features: [
+      _f('Live GPS attendance tracking', 'تتبع الحضور المباشر عبر GPS'),
+      _f('Geofencing for field zones', 'سياج جغرافي لمناطق العمل الميدانية'),
+      _f('Automated check-in / check-out', 'تسجيل دخول وخروج آلي'),
+      _f('HR workflow automation', 'أتمتة سير عمل الموارد البشرية'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Maps', 'Geofencing'],
     appStoreUrl: 'https://apps.apple.com/us/app/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%8A-%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%88%D8%B3%D9%8A%D8%A9/id6741025115',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'Pure Power', ar: 'بيور باور'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'Pure Power', ar: 'بيور باور'),
+    description: const LocalizedText(
       en: 'CRM for managing maintenance visits with scheduling, progress tracking, and automated reports.',
       ar: 'نظام CRM لإدارة زيارات الصيانة مع الجدولة ومتابعة التقدم والتقارير الآلية.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — end-to-end delivery',
       ar: 'مطور Flutter — تسليم كامل',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Streamlined maintenance workflows and automated report generation for field teams.',
       ar: 'تبسيط سير عمل الصيانة وإنشاء التقارير آلياً للفرق الميدانية.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    features: [
+      _f('Maintenance visit scheduling', 'جدولة زيارات الصيانة'),
+      _f('Progress tracking', 'متابعة تقدم العمل'),
+      _f('Automated report generation', 'إنشاء التقارير آلياً'),
+      _f('Field-team CRM', 'نظام CRM للفرق الميدانية'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
     appStoreUrl: 'https://apps.apple.com/us/app/pure-power/id6752708303',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'Shari', ar: 'شاري'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'Shari', ar: 'شاري'),
+    description: const LocalizedText(
       en: 'Loan management app with categorized records, reminders, and secure sharing.',
       ar: 'تطبيق إدارة القروض مع السجلات المصنفة والتذكيرات والمشاركة الآمنة.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — sole developer',
       ar: 'مطور Flutter — مطور منفرد',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Organized loan tracking with automated reminders and secure peer sharing.',
       ar: 'تنظيم متابعة القروض مع تذكيرات آلية ومشاركة آمنة.',
     ),
-    techStack: ['Flutter', 'Dart', 'Firebase'],
+    features: [
+      _f('Categorized loan records', 'سجلات قروض مصنّفة'),
+      _f('Automated reminders', 'تذكيرات آلية'),
+      _f('Secure peer sharing', 'مشاركة آمنة بين المستخدمين'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'Firebase'],
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.soultech.shari',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'EAT', ar: 'EAT'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'EAT', ar: 'EAT'),
+    description: const LocalizedText(
       en: 'E-commerce app with guest mode, offline cart, and streamlined checkout experience.',
       ar: 'تطبيق تجارة إلكترونية مع وضع الضيف وسلة الشراء بدون إنترنت وتجربة دفع سلسة.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — end-to-end delivery',
       ar: 'مطور Flutter — تسليم كامل',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Enabled guest checkout and offline cart to reduce friction and increase conversions.',
       ar: 'تفعيل الدفع كضيف والسلة بدون إنترنت لتقليل الاحتكاك وزيادة التحويلات.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs'],
+    features: [
+      _f('Guest checkout mode', 'وضع الدفع كضيف'),
+      _f('Offline shopping cart', 'سلة تسوق بدون إنترنت'),
+      _f('Streamlined checkout flow', 'تدفق دفع مبسّط'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs'],
     appStoreUrl: 'https://apps.apple.com/us/app/e-a-t/id6642673181',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'Alkhabbaz', ar: 'الخباز'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'Alkhabbaz', ar: 'الخباز'),
+    description: const LocalizedText(
       en: 'Sales app with real-time stock validation and Bluetooth invoice printing.',
       ar: 'تطبيق مبيعات مع التحقق الفوري من المخزون وطباعة الفواتير عبر البلوتوث.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — feature enhancement',
       ar: 'مطور Flutter — تطوير الميزات',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Improved daily sales operations with stock validation and in-field invoice printing.',
       ar: 'تحسين عمليات البيع اليومية بالتحقق من المخزون وطباعة الفواتير ميدانياً.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'Bluetooth'],
+    features: [
+      _f('Real-time stock validation', 'التحقق الفوري من المخزون'),
+      _f('Bluetooth invoice printing', 'طباعة الفواتير عبر البلوتوث'),
+      _f('Optimized daily sales flow', 'تحسين تدفق المبيعات اليومي'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Bluetooth'],
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.alkhabbaz.system',
   ),
   ProjectItem(
-    title: LocalizedText(en: 'Future Academy', ar: 'فيوتشر أكاديمي'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'Future Academy', ar: 'فيوتشر أكاديمي'),
+    description: const LocalizedText(
       en: 'Sports academy app with tailored interfaces for managers and captains, player data management, and training insights.',
       ar: 'تطبيق أكاديمية رياضية بواجهات مخصصة للمديرين والكابتن وإدارة بيانات اللاعبين.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — full feature ownership',
       ar: 'مطور Flutter — مسؤولية كاملة',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Streamlined academy management with role-based dashboards and subscription tracking.',
       ar: 'تبسيط إدارة الأكاديمية بلوحات تحكم حسب الدور ومتابعة الاشتراكات.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    features: [
+      _f('Role-based dashboards (manager / captain)', 'لوحات تحكم حسب الدور (مدير / كابتن)'),
+      _f('Player data management', 'إدارة بيانات اللاعبين'),
+      _f('Training insights', 'رؤى وتحليلات التدريب'),
+      _f('Subscription tracking', 'متابعة الاشتراكات'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
   ProjectItem(
-    title: LocalizedText(en: 'Asen', ar: 'آسن'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'Asen', ar: 'آسن'),
+    description: const LocalizedText(
       en: 'Medical platform with patient management, payments, and video/audio consultation calls.',
       ar: 'منصة طبية مع إدارة المرضى والمدفوعات ومكالمات الاستشارة بالفيديو والصوت.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — feature additions',
       ar: 'مطور Flutter — إضافة ميزات',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Added 10+ features including patient management, payments, and video/audio calls.',
       ar: 'إضافة 10+ ميزات تشمل إدارة المرضى والمدفوعات والاستشارات عبر الفيديو.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'WebRTC'],
+    features: [
+      _f('Patient management', 'إدارة المرضى'),
+      _f('In-app payments', 'مدفوعات داخل التطبيق'),
+      _f('Video & audio consultations (WebRTC)', 'استشارات فيديو وصوت (WebRTC)'),
+      _f('10+ features delivered', 'أكثر من 10 ميزات مُنجزة'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'WebRTC'],
   ),
   ProjectItem(
-    title: LocalizedText(en: 'CLOTH IT', ar: 'كلوث إت'),
-    description: LocalizedText(
+    title: const LocalizedText(en: 'CLOTH IT', ar: 'كلوث إت'),
+    description: const LocalizedText(
       en: 'Multi-vendor e-commerce platform with admin and vendor dashboards and scalable architecture.',
       ar: 'منصة تجارة إلكترونية متعددة البائعين مع لوحات تحكم للمسؤولين والبائعين.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — architecture & implementation',
       ar: 'مطور Flutter — البنية والتنفيذ',
     ),
-    impact: LocalizedText(
+    impact: const LocalizedText(
       en: 'Designed scalable multi-vendor architecture supporting admin and vendor role management.',
       ar: 'تصميم بنية متعددة البائعين قابلة للتوسع تدعم إدارة أدوار المسؤولين والبائعين.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    features: [
+      _f('Multi-vendor marketplace', 'سوق متعدد البائعين'),
+      _f('Separate admin & vendor dashboards', 'لوحات منفصلة للمسؤول والبائع'),
+      _f('Role & permission management', 'إدارة الأدوار والصلاحيات'),
+      _f('Scalable architecture', 'بنية قابلة للتوسع'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
 
-  // ── Open-source projects (GitHub) ────────────────────────────────────────
+  // ── Open-source case studies (GitHub) ────────────────────────────────────
   ProjectItem(
     category: ProjectCategory.openSource,
-    year: '2022',
-    title: LocalizedText(en: 'Movies App', ar: 'تطبيق الأفلام'),
-    description: LocalizedText(
-      en: 'Discover trending movies and TV shows with details, ratings, and search powered by a public REST API.',
-      ar: 'استكشاف الأفلام والمسلسلات الرائجة مع التفاصيل والتقييمات والبحث عبر واجهة REST عامة.',
+    year: '2024',
+    title: const LocalizedText(en: 'Active eCommerce', ar: 'أكتيف إي-كوميرس'),
+    description: const LocalizedText(
+      en: 'Full-featured e-commerce app built on the Active eCommerce platform with a cleanly layered architecture.',
+      ar: 'تطبيق تجارة إلكترونية متكامل مبني على منصة Active eCommerce ببنية طبقية نظيفة.',
     ),
-    role: LocalizedText(
-      en: 'Flutter Developer — solo project',
-      ar: 'مطور Flutter — مشروع منفرد',
+    role: const LocalizedText(
+      en: 'Flutter Developer — full app',
+      ar: 'مطور Flutter — تطبيق كامل',
     ),
-    impact: LocalizedText(
-      en: 'Clean list/detail navigation with cached network images and responsive layouts.',
-      ar: 'تنقل سلس بين القوائم والتفاصيل مع تخزين مؤقت للصور وتخطيطات متجاوبة.',
+    impact: const LocalizedText(
+      en: 'Repository/service layered architecture with Provider state management and multi-language support.',
+      ar: 'بنية طبقية (Repository/Service) مع إدارة حالة عبر Provider ودعم متعدد اللغات.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs'],
-    githubUrl: 'https://github.com/Mostafa7799/Movies-App',
-  ),
-  ProjectItem(
-    category: ProjectCategory.openSource,
-    year: '2021',
-    title: LocalizedText(en: 'E-Commerce App', ar: 'تطبيق تجارة إلكترونية'),
-    description: LocalizedText(
-      en: 'Shopping app with product catalog, cart, and checkout flow following a layered architecture.',
-      ar: 'تطبيق تسوق مع كتالوج المنتجات والسلة وتدفق الدفع وفق بنية طبقية.',
-    ),
-    role: LocalizedText(
-      en: 'Flutter Developer — solo project',
-      ar: 'مطور Flutter — مشروع منفرد',
-    ),
-    impact: LocalizedText(
-      en: 'Reusable UI components and structured state management for a smooth shopping experience.',
-      ar: 'مكوّنات واجهة قابلة لإعادة الاستخدام وإدارة حالة منظمة لتجربة تسوق سلسة.',
-    ),
-    techStack: ['Flutter', 'Dart', 'Firebase'],
-    githubUrl: 'https://github.com/Mostafa7799/E-Commerce-App',
-  ),
-  ProjectItem(
-    category: ProjectCategory.openSource,
-    year: '2021',
-    title: LocalizedText(en: 'Social App', ar: 'تطبيق تواصل اجتماعي'),
-    description: LocalizedText(
-      en: 'Social feed app with authentication, posts, and real-time updates backed by Firebase.',
-      ar: 'تطبيق تواصل مع تسجيل الدخول والمنشورات والتحديثات الفورية عبر Firebase.',
-    ),
-    role: LocalizedText(
-      en: 'Flutter Developer — solo project',
-      ar: 'مطور Flutter — مشروع منفرد',
-    ),
-    impact: LocalizedText(
-      en: 'End-to-end auth and real-time data sync with a clean, responsive UI.',
-      ar: 'تسجيل دخول كامل ومزامنة بيانات فورية بواجهة نظيفة ومتجاوبة.',
-    ),
-    techStack: ['Flutter', 'Dart', 'Firebase'],
-    githubUrl: 'https://github.com/Mostafa7799/Social-App',
-  ),
-  ProjectItem(
-    category: ProjectCategory.openSource,
-    year: '2021',
-    title: LocalizedText(en: 'News App', ar: 'تطبيق الأخبار'),
-    description: LocalizedText(
-      en: 'News reader that fetches live headlines across categories from a REST news API.',
-      ar: 'قارئ أخبار يجلب العناوين الحية عبر التصنيفات من واجهة REST للأخبار.',
-    ),
-    role: LocalizedText(
-      en: 'Flutter Developer — solo project',
-      ar: 'مطور Flutter — مشروع منفرد',
-    ),
-    impact: LocalizedText(
-      en: 'Category tabs, search, and article webviews with graceful loading states.',
-      ar: 'تبويبات التصنيفات والبحث وعرض المقالات مع حالات تحميل سلسة.',
-    ),
-    techStack: ['Flutter', 'Dart', 'REST APIs'],
-    githubUrl: 'https://github.com/Mostafa7799/News-App',
+    features: [
+      _f('Product catalog with categories & search', 'كتالوج منتجات مع التصنيفات والبحث'),
+      _f('Cart & full checkout flow', 'سلة وتدفق دفع كامل'),
+      _f('Provider-based state management', 'إدارة الحالة عبر Provider'),
+      _f('Repository / service layered architecture', 'بنية طبقية Repository / Service'),
+      _f('Multi-language localization', 'دعم متعدد اللغات'),
+      _f('Firebase integration', 'تكامل مع Firebase'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'Provider', 'Firebase', 'REST APIs'],
+    githubUrl: 'https://github.com/Mostafa7799/echo10th_app',
   ),
   ProjectItem(
     category: ProjectCategory.openSource,
     year: '2022',
-    title: LocalizedText(en: 'Grocery Store', ar: 'متجر البقالة'),
-    description: LocalizedText(
-      en: 'Grocery ordering app paired with a web admin panel for catalog and order management.',
-      ar: 'تطبيق طلب بقالة مع لوحة تحكم ويب لإدارة الكتالوج والطلبات.',
+    title: const LocalizedText(en: 'Grocery Store', ar: 'متجر البقالة'),
+    description: const LocalizedText(
+      en: 'Grocery ordering app paired with a dedicated web admin panel for catalog and order management.',
+      ar: 'تطبيق طلب بقالة مع لوحة تحكم ويب مخصصة لإدارة الكتالوج والطلبات.',
     ),
-    role: LocalizedText(
-      en: 'Flutter Developer — solo project',
-      ar: 'مطور Flutter — مشروع منفرد',
+    role: const LocalizedText(
+      en: 'Flutter Developer — mobile app + web admin',
+      ar: 'مطور Flutter — تطبيق موبايل + لوحة ويب',
     ),
-    impact: LocalizedText(
-      en: 'Shared codebase serving both mobile shopping and a web admin dashboard.',
-      ar: 'قاعدة كود موحّدة تخدم التسوق على الموبايل ولوحة تحكم ويب.',
+    impact: const LocalizedText(
+      en: 'Two coordinated apps: a customer mobile store and a web admin dashboard sharing one backend.',
+      ar: 'تطبيقان متكاملان: متجر موبايل للعملاء ولوحة تحكم ويب تشتركان في خلفية واحدة.',
     ),
-    techStack: ['Flutter', 'Dart', 'Firebase', 'Web'],
+    features: [
+      _f('Customer mobile shopping app', 'تطبيق تسوق موبايل للعملاء'),
+      _f('Web admin dashboard', 'لوحة تحكم ويب للمسؤول'),
+      _f('Product & catalog administration', 'إدارة المنتجات والكتالوج'),
+      _f('Order management', 'إدارة الطلبات'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'Firebase', 'Web'],
     githubUrl: 'https://github.com/Mostafa7799/Grocery_store',
   ),
   ProjectItem(
     category: ProjectCategory.openSource,
     year: '2023',
-    title: LocalizedText(en: 'Educational Center', ar: 'المركز التعليمي'),
-    description: LocalizedText(
-      en: 'Learning management app for courses, students, and schedules with role-based access.',
-      ar: 'تطبيق إدارة تعليمية للكورسات والطلاب والجداول مع صلاحيات حسب الدور.',
+    title: const LocalizedText(en: 'Spotaya', ar: 'سبوتايا'),
+    description: const LocalizedText(
+      en: 'Music streaming app with playlists, a full-screen player, and polished motion design.',
+      ar: 'تطبيق بث موسيقي مع قوائم التشغيل ومشغّل بملء الشاشة وحركات متقنة.',
     ),
-    role: LocalizedText(
+    role: const LocalizedText(
       en: 'Flutter Developer — solo project',
       ar: 'مطور Flutter — مشروع منفرد',
     ),
-    impact: LocalizedText(
-      en: 'Structured navigation and data models for managing courses and enrolment.',
-      ar: 'تنقل منظّم ونماذج بيانات لإدارة الكورسات والتسجيل.',
+    impact: const LocalizedText(
+      en: 'Rich media UI with custom animations and a smooth, responsive player experience.',
+      ar: 'واجهة وسائط غنية بحركات مخصصة وتجربة مشغّل سلسة ومتجاوبة.',
     ),
-    techStack: ['Flutter', 'Dart', 'REST APIs'],
-    githubUrl: 'https://github.com/Mostafa7799/educational_center',
-  ),
-  ProjectItem(
-    category: ProjectCategory.openSource,
-    year: '2023',
-    title: LocalizedText(en: 'Spotaya', ar: 'سبوتايا'),
-    description: LocalizedText(
-      en: 'Music streaming UI concept with playlists, player controls, and polished motion design.',
-      ar: 'واجهة بث موسيقي مع قوائم التشغيل وأدوات المشغّل وحركات متقنة.',
-    ),
-    role: LocalizedText(
-      en: 'Flutter Developer — solo project',
-      ar: 'مطور Flutter — مشروع منفرد',
-    ),
-    impact: LocalizedText(
-      en: 'Custom animations and a refined player experience across screens.',
-      ar: 'حركات مخصصة وتجربة مشغّل متقنة عبر الشاشات.',
-    ),
-    techStack: ['Flutter', 'Dart', 'UI/UX'],
+    features: [
+      _f('Playlists & music library', 'قوائم التشغيل ومكتبة الموسيقى'),
+      _f('Full-screen player with controls', 'مشغّل بملء الشاشة مع أدوات التحكم'),
+      _f('Custom animations & transitions', 'حركات وانتقالات مخصصة'),
+      _f('Rich media-focused UI', 'واجهة غنية بالوسائط'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'UI/UX', 'Animations'],
     githubUrl: 'https://github.com/Mostafa7799/spotaya',
-  ),
-  ProjectItem(
-    category: ProjectCategory.openSource,
-    year: '2022',
-    title: LocalizedText(en: 'Coffee App UI', ar: 'واجهة تطبيق القهوة'),
-    description: LocalizedText(
-      en: 'Pixel-perfect coffee ordering UI showcasing layout, theming, and micro-interactions.',
-      ar: 'واجهة طلب قهوة دقيقة تُبرز التخطيط والثيم والتفاعلات الدقيقة.',
-    ),
-    role: LocalizedText(
-      en: 'Flutter Developer — UI project',
-      ar: 'مطور Flutter — مشروع واجهات',
-    ),
-    impact: LocalizedText(
-      en: 'Demonstrates strong attention to visual detail and responsive design.',
-      ar: 'يُظهر اهتماماً قوياً بالتفاصيل البصرية والتصميم المتجاوب.',
-    ),
-    techStack: ['Flutter', 'Dart', 'UI/UX'],
-    githubUrl: 'https://github.com/Mostafa7799/Coffee-App-UI',
   ),
 ];
 
@@ -422,4 +413,3 @@ const socialLinks = {
   'linkedin': 'https://www.linkedin.com/in/mostafa-mahmoud7',
   'email': 'mailto:mostafa.elmanuawey2@gmail.com',
 };
-

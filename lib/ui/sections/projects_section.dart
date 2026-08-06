@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/portfolio_models.dart';
 import '../../utils/app_icon_service.dart';
 import '../../utils/link_utils.dart';
+import '../widgets/project_case_study.dart';
 import '../widgets/section_wrapper.dart';
 import '../widgets/section_title.dart';
 
@@ -157,9 +158,12 @@ class _ProjectCardState extends State<_ProjectCard> {
     final primary = Theme.of(context).colorScheme.primary;
 
     return MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedContainer(
+      child: GestureDetector(
+        onTap: () => showProjectCaseStudy(context, widget.project),
+        child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOut,
         transform: Matrix4.translationValues(0, _hovered ? -6 : 0, 0),
@@ -312,6 +316,24 @@ class _ProjectCardState extends State<_ProjectCard> {
                             url: widget.project.demoUrl!,
                             color: Theme.of(context).colorScheme.secondary,
                           ),
+                        const Spacer(),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              l10n.t('view_details'),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: primary.withOpacity(_hovered ? 1 : 0.6),
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            Icon(Icons.arrow_forward_rounded,
+                                size: 14,
+                                color: primary.withOpacity(_hovered ? 1 : 0.6)),
+                          ],
+                        ),
                       ],
                     ),
                   ],
@@ -319,6 +341,7 @@ class _ProjectCardState extends State<_ProjectCard> {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

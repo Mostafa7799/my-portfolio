@@ -19,6 +19,7 @@ class ProjectItem {
     required this.role,
     required this.impact,
     required this.techStack,
+    this.features = const [],
     this.category = ProjectCategory.published,
     this.year,
     this.githubUrl,
@@ -33,6 +34,9 @@ class ProjectItem {
   final LocalizedText role;
   final LocalizedText impact;
   final List<String> techStack;
+
+  /// Key features / responsibilities shown in the case-study detail view.
+  final List<LocalizedText> features;
   final ProjectCategory category;
 
   /// Optional year label shown on the card (e.g. '2024').
