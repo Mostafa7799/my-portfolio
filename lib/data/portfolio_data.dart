@@ -21,60 +21,6 @@ LocalizedText _f(String en, String ar) => LocalizedText(en: en, ar: ar);
 
 final projects = <ProjectItem>[
   ProjectItem(
-    year: '2025',
-    title: const LocalizedText(en: 'HSG', ar: 'HSG'),
-    description: const LocalizedText(
-      en: 'ERP / business management app streamlining core operations on mobile. Currently in active development.',
-      ar: 'تطبيق ERP لإدارة الأعمال يبسّط العمليات الأساسية على الموبايل. قيد التطوير حالياً.',
-    ),
-    role: const LocalizedText(
-      en: 'Flutter Developer — end-to-end delivery',
-      ar: 'مطور Flutter — تسليم كامل',
-    ),
-    impact: const LocalizedText(
-      en: 'In progress — building core business modules, workflows, and dashboards.',
-      ar: 'قيد التنفيذ — بناء الوحدات الأساسية وسير العمل ولوحات التحكم.',
-    ),
-    underDevelopment: true,
-    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
-  ),
-  ProjectItem(
-    year: '2025',
-    title: const LocalizedText(en: 'Albarka', ar: 'البركة'),
-    description: const LocalizedText(
-      en: 'Business management mobile app digitising day-to-day operations. Currently in active development.',
-      ar: 'تطبيق موبايل لإدارة الأعمال ورقمنة العمليات اليومية. قيد التطوير حالياً.',
-    ),
-    role: const LocalizedText(
-      en: 'Flutter Developer — end-to-end delivery',
-      ar: 'مطور Flutter — تسليم كامل',
-    ),
-    impact: const LocalizedText(
-      en: 'In progress — building core business modules and a clean, responsive mobile experience.',
-      ar: 'قيد التنفيذ — بناء الوحدات الأساسية وتجربة موبايل نظيفة ومتجاوبة.',
-    ),
-    underDevelopment: true,
-    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
-  ),
-  ProjectItem(
-    year: '2025',
-    title: const LocalizedText(en: 'Happy Home', ar: 'هابي هوم'),
-    description: const LocalizedText(
-      en: 'Home services / smart-home mobile app streamlining everyday household needs. Currently in active development.',
-      ar: 'تطبيق خدمات منزلية يبسّط احتياجات المنزل اليومية. قيد التطوير حالياً.',
-    ),
-    role: const LocalizedText(
-      en: 'Flutter Developer — end-to-end delivery',
-      ar: 'مطور Flutter — تسليم كامل',
-    ),
-    impact: const LocalizedText(
-      en: 'In progress — building core features, booking flows, and a polished user experience.',
-      ar: 'قيد التنفيذ — بناء الميزات الأساسية وتدفقات الحجز وتجربة مستخدم متقنة.',
-    ),
-    underDevelopment: true,
-    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
-  ),
-  ProjectItem(
     title: const LocalizedText(en: 'Next App', ar: 'نكست آب'),
     description: const LocalizedText(
       en: 'Mobile version of ERPNext enabling seamless access to ERP functionalities on the go.',
@@ -331,32 +277,129 @@ final projects = <ProjectItem>[
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
-
-  // ── Open-source case studies (GitHub) ────────────────────────────────────
   ProjectItem(
-    category: ProjectCategory.openSource,
-    year: '2022',
-    title: const LocalizedText(en: 'Grocery Store', ar: 'متجر البقالة'),
+    year: '2025',
+    title: const LocalizedText(en: 'Elsherbiny Brothers', ar: 'الشربيني براذرز'),
     description: const LocalizedText(
-      en: 'Grocery ordering app paired with a dedicated web admin panel for catalog and order management.',
-      ar: 'تطبيق طلب بقالة مع لوحة تحكم ويب مخصصة لإدارة الكتالوج والطلبات.',
+      en: 'Shopping app for Elsherbiny Brothers, a premium lighting retailer trusted for over 40 years.',
+      ar: 'تطبيق تسوق لشركة الشربيني براذرز، متخصصة في حلول الإضاءة الفاخرة منذ أكثر من 40 عاماً.',
     ),
     role: const LocalizedText(
-      en: 'Flutter Developer — mobile app + web admin',
-      ar: 'مطور Flutter — تطبيق موبايل + لوحة ويب',
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
     ),
     impact: const LocalizedText(
-      en: 'Two coordinated apps: a customer mobile store and a web admin dashboard sharing one backend.',
-      ar: 'تطبيقان متكاملان: متجر موبايل للعملاء ولوحة تحكم ويب تشتركان في خلفية واحدة.',
+      en: 'Delivered a browsing and shopping experience for a 40+ year lighting retail brand.',
+      ar: 'تقديم تجربة تصفح وتسوق لعلامة تجارية للإضاءة عمرها أكثر من 40 عاماً.',
     ),
     features: [
-      _f('Customer mobile shopping app', 'تطبيق تسوق موبايل للعملاء'),
-      _f('Web admin dashboard', 'لوحة تحكم ويب للمسؤول'),
-      _f('Product & catalog administration', 'إدارة المنتجات والكتالوج'),
-      _f('Order management', 'إدارة الطلبات'),
+      _f('Product catalog & browsing', 'كتالوج المنتجات والتصفح'),
+      _f('Shopping cart & checkout', 'سلة التسوق والدفع'),
+      _f('Brand-focused shopping experience', 'تجربة تسوق مخصصة للعلامة التجارية'),
     ],
-    techStack: const ['Flutter', 'Dart', 'Firebase', 'Web'],
-    githubUrl: 'https://github.com/Mostafa7799/Grocery_store',
+    techStack: const ['Flutter', 'Dart', 'REST APIs'],
+    assetIcon: 'assets/images/elsherbiny.png',
+    appStoreUrl: 'https://apps.apple.com/us/app/elsherbiny-brothers/id6752607185',
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'MyDEFI', ar: 'ماي ديفي'),
+    description: const LocalizedText(
+      en: 'HR self-service app giving employees instant access to payslips, leave requests, attendance, and salary advances.',
+      ar: 'تطبيق موارد بشرية ذاتي الخدمة يمنح الموظفين وصولاً فورياً لكشوف المرتبات وطلبات الإجازات والحضور والسلف.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Gave employees anytime, anywhere access to everything HR-related.',
+      ar: 'منح الموظفين وصولاً في أي وقت ومن أي مكان لكل ما يخص الموارد البشرية.',
+    ),
+    features: [
+      _f('Payslip access', 'الوصول لكشوف المرتبات'),
+      _f('Leave requests', 'طلبات الإجازات'),
+      _f('Attendance tracking', 'تتبع الحضور'),
+      _f('Salary advance requests', 'طلبات السلف'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    assetIcon: 'assets/images/mydefi.png',
+    appStoreUrl: 'https://apps.apple.com/us/app/mydefi/id6776258603',
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'Eldossary', ar: 'الدوسري'),
+    description: const LocalizedText(
+      en: 'White-label business app built for Eldossary, a private company in Saudi Arabia.',
+      ar: 'تطبيق أعمال مخصص لشركة الدوسري، شركة خاصة في المملكة العربية السعودية.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Delivered a tailored business app on a proven internal ERP platform.',
+      ar: 'تقديم تطبيق أعمال مخصص مبني على منصة ERP داخلية مثبتة الجودة.',
+    ),
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    assetIcon: 'assets/images/eldossary.png',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=ecs.nextapp.eldossary',
+  ),
+
+  // ── Under development ────────────────────────────────────────────────────
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'Albarka', ar: 'البركة'),
+    description: const LocalizedText(
+      en: 'Business management mobile app digitising day-to-day operations. Currently in active development.',
+      ar: 'تطبيق موبايل لإدارة الأعمال ورقمنة العمليات اليومية. قيد التطوير حالياً.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'In progress — building core business modules and a clean, responsive mobile experience.',
+      ar: 'قيد التنفيذ — بناء الوحدات الأساسية وتجربة موبايل نظيفة ومتجاوبة.',
+    ),
+    underDevelopment: true,
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'HSG', ar: 'HSG'),
+    description: const LocalizedText(
+      en: 'ERP / business management app streamlining core operations on mobile. Currently in active development.',
+      ar: 'تطبيق ERP لإدارة الأعمال يبسّط العمليات الأساسية على الموبايل. قيد التطوير حالياً.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'In progress — building core business modules, workflows, and dashboards.',
+      ar: 'قيد التنفيذ — بناء الوحدات الأساسية وسير العمل ولوحات التحكم.',
+    ),
+    underDevelopment: true,
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'Happy Home', ar: 'هابي هوم'),
+    description: const LocalizedText(
+      en: 'Home services / smart-home mobile app streamlining everyday household needs. Currently in active development.',
+      ar: 'تطبيق خدمات منزلية يبسّط احتياجات المنزل اليومية. قيد التطوير حالياً.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'In progress — building core features, booking flows, and a polished user experience.',
+      ar: 'قيد التنفيذ — بناء الميزات الأساسية وتدفقات الحجز وتجربة مستخدم متقنة.',
+    ),
+    underDevelopment: true,
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
 ];
 
