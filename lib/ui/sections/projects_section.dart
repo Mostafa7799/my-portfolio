@@ -8,13 +8,40 @@ import '../../utils/link_utils.dart';
 import '../widgets/section_wrapper.dart';
 import '../widgets/section_title.dart';
 
-class ProjectsSection extends StatelessWidget {
+enum _Filter { all, published, openSource }
+
+class ProjectsSection extends StatefulWidget {
   const ProjectsSection({super.key});
+
+  @override
+  State<ProjectsSection> createState() => _ProjectsSectionState();
+}
+
+class _ProjectsSectionState extends State<ProjectsSection> {
+  _Filter _filter = _Filter.all;
+
+  List<ProjectItem> get _visible {
+    switch (_filter) {
+      case _Filter.all:
+        return projects;
+      case _Filter.published:
+        return projects.where((p) => p.isPublished).toList();
+      case _Filter.openSource:
+        return projects.where((p) => !p.isPublished).toList();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final isCompact = MediaQuery.sizeOf(context).width < 900;
+    final width = MediaQuery.sizeOf(context).width;
+    final crossAxisCount = width < 700
+        ? 1
+        : width < 1100
+            ? 2
+            : 3;
+    final publishedCount = projects.where((p) => p.isPublished).length;
+    final openCount = projects.length - publishedCount;
 
     return SectionWrapper(
       background: Theme.of(context).colorScheme.surfaceContainerLowest,
@@ -22,20 +49,90 @@ class ProjectsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionTitle(title: l10n.t('projects_title')),
+          const SizedBox(height: 10),
+          Text(
+            l10n.t('projects_subtitle'),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color:
+                      Theme.of(context).colorScheme.onSurface.withOpacity(0.65),
+                ),
+          ),
+          const SizedBox(height: 22),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _FilterChip(
+                label: '${l10n.t('filter_all')} · ${projects.length}',
+                selected: _filter == _Filter.all,
+                onTap: () => setState(() => _filter = _Filter.all),
+              ),
+              _FilterChip(
+                label: '${l10n.t('filter_published')} · $publishedCount',
+                selected: _filter == _Filter.published,
+                onTap: () => setState(() => _filter = _Filter.published),
+              ),
+              _FilterChip(
+                label: '${l10n.t('filter_opensource')} · $openCount',
+                selected: _filter == _Filter.openSource,
+                onTap: () => setState(() => _filter = _Filter.openSource),
+              ),
+            ],
+          ),
           const SizedBox(height: 24),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: projects.length,
+            itemCount: _visible.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: isCompact ? 1 : 2,
-              mainAxisExtent: 390,
+              crossAxisCount: crossAxisCount,
+              mainAxisExtent: 396,
               mainAxisSpacing: 20,
               crossAxisSpacing: 20,
             ),
-            itemBuilder: (context, index) => _ProjectCard(project: projects[index]),
+            itemBuilder: (context, index) =>
+                _ProjectCard(project: _visible[index]),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final primary = Theme.of(context).colorScheme.primary;
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        decoration: BoxDecoration(
+          color: selected ? primary : primary.withOpacity(0.07),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+              color: selected ? primary : primary.withOpacity(0.25)),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected
+                ? Theme.of(context).colorScheme.onPrimary
+                : primary,
+            fontWeight: FontWeight.w600,
+            fontSize: 13,
+          ),
+        ),
       ),
     );
   }
@@ -67,12 +164,12 @@ class _ProjectCardState extends State<_ProjectCard> {
         curve: Curves.easeOut,
         transform: Matrix4.translationValues(0, _hovered ? -6 : 0, 0),
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: _hovered
                 ? primary
-                : Theme.of(context).dividerColor.withOpacity(0.25),
+                : Theme.of(context).dividerColor.withOpacity(0.6),
             width: _hovered ? 1.5 : 1,
           ),
           boxShadow: _hovered
@@ -85,7 +182,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                 ]
               : [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color: Colors.black.withOpacity(0.05),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   )
@@ -96,21 +193,42 @@ class _ProjectCardState extends State<_ProjectCard> {
           children: [
             // ── Image / icon strip ──────────────────────────────────────
             ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(20)),
               child: _AppImageBanner(project: widget.project, primary: primary),
             ),
             // ── Card body ───────────────────────────────────────────────
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      widget.project.title.of(locale),
-                      style: Theme.of(context).textTheme.titleLarge,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.project.title.of(locale),
+                            style: Theme.of(context).textTheme.titleLarge,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (widget.project.year != null)
+                          Text(
+                            widget.project.year!,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface
+                                      .withOpacity(0.5),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                      ],
                     ),
                     const SizedBox(height: 5),
                     Text(
@@ -130,7 +248,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: primary.withOpacity(0.85),
+                            color: primary.withOpacity(0.9),
                             fontWeight: FontWeight.w500,
                           ),
                     ),
@@ -163,7 +281,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                           .toList(),
                     ),
                     const Spacer(),
-                    // ── Store buttons ───────────────────────────────────
+                    // ── Store / source buttons ──────────────────────────
                     Row(
                       children: [
                         if (widget.project.appStoreUrl != null)
@@ -182,7 +300,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                           ),
                         if (widget.project.githubUrl != null)
                           _StoreBadge(
-                            label: l10n.t('project_github'),
+                            label: l10n.t('project_source'),
                             icon: Icons.code_rounded,
                             url: widget.project.githubUrl!,
                             color: Theme.of(context).colorScheme.secondary,
@@ -228,7 +346,6 @@ class _AppImageBannerState extends State<_AppImageBanner> {
   }
 
   Future<void> _load() async {
-    // Prefer manual override; otherwise fetch from iTunes if available.
     if (widget.project.imageUrl != null) {
       setState(() {
         _artworkUrl = widget.project.imageUrl;
@@ -238,10 +355,12 @@ class _AppImageBannerState extends State<_AppImageBanner> {
     }
     if (widget.project.appStoreUrl != null) {
       final url = await fetchItunesArtwork(widget.project.appStoreUrl!);
-      if (mounted) setState(() {
-        _artworkUrl = url;
-        _loading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _artworkUrl = url;
+          _loading = false;
+        });
+      }
     } else {
       if (mounted) setState(() => _loading = false);
     }
@@ -249,7 +368,7 @@ class _AppImageBannerState extends State<_AppImageBanner> {
 
   @override
   Widget build(BuildContext context) {
-    const bannerHeight = 130.0;
+    const bannerHeight = 128.0;
 
     if (_loading) {
       return Container(
@@ -272,22 +391,21 @@ class _AppImageBannerState extends State<_AppImageBanner> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // Blurred background tile
             Image.network(
               _artworkUrl!,
               fit: BoxFit.cover,
               color: Colors.black26,
               colorBlendMode: BlendMode.darken,
-              errorBuilder: (_, __, ___) => _Placeholder(primary: widget.primary, height: bannerHeight),
+              errorBuilder: (_, __, ___) =>
+                  _Placeholder(project: widget.project, primary: widget.primary, height: bannerHeight),
             ),
-            // Centred sharp app icon
             Center(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(18),
                 child: Image.network(
                   _artworkUrl!,
-                  width: 88,
-                  height: 88,
+                  width: 84,
+                  height: 84,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) =>
                       Icon(Icons.apps_rounded, size: 52, color: widget.primary),
@@ -299,23 +417,39 @@ class _AppImageBannerState extends State<_AppImageBanner> {
       );
     }
 
-    // Play Store-only or unknown app: branded placeholder.
-    return _Placeholder(primary: widget.primary, height: bannerHeight);
+    return _Placeholder(
+        project: widget.project, primary: widget.primary, height: bannerHeight);
   }
 }
 
 class _Placeholder extends StatelessWidget {
-  const _Placeholder({required this.primary, required this.height});
+  const _Placeholder({
+    required this.project,
+    required this.primary,
+    required this.height,
+  });
+  final ProjectItem project;
   final Color primary;
   final double height;
 
   @override
   Widget build(BuildContext context) {
+    final isOpenSource = !project.isPublished;
     return Container(
       height: height,
-      color: primary.withOpacity(0.07),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [primary.withOpacity(0.16), primary.withOpacity(0.04)],
+        ),
+      ),
       alignment: Alignment.center,
-      child: Icon(Icons.phone_android_rounded, size: 48, color: primary.withOpacity(0.4)),
+      child: Icon(
+        isOpenSource ? Icons.code_rounded : Icons.phone_android_rounded,
+        size: 46,
+        color: primary.withOpacity(0.55),
+      ),
     );
   }
 }
@@ -335,12 +469,12 @@ class _StoreBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 6),
+      padding: const EdgeInsetsDirectional.only(end: 6),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         onTap: () => openExternalLink(url),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
             border: Border.all(color: color.withOpacity(0.45)),
             borderRadius: BorderRadius.circular(8),

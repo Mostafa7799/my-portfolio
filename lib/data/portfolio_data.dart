@@ -203,6 +203,160 @@ const projects = [
     ),
     techStack: ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
+
+  // ── Open-source projects (GitHub) ────────────────────────────────────────
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2022',
+    title: LocalizedText(en: 'Movies App', ar: 'تطبيق الأفلام'),
+    description: LocalizedText(
+      en: 'Discover trending movies and TV shows with details, ratings, and search powered by a public REST API.',
+      ar: 'استكشاف الأفلام والمسلسلات الرائجة مع التفاصيل والتقييمات والبحث عبر واجهة REST عامة.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — solo project',
+      ar: 'مطور Flutter — مشروع منفرد',
+    ),
+    impact: LocalizedText(
+      en: 'Clean list/detail navigation with cached network images and responsive layouts.',
+      ar: 'تنقل سلس بين القوائم والتفاصيل مع تخزين مؤقت للصور وتخطيطات متجاوبة.',
+    ),
+    techStack: ['Flutter', 'Dart', 'REST APIs'],
+    githubUrl: 'https://github.com/Mostafa7799/Movies-App',
+  ),
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2021',
+    title: LocalizedText(en: 'E-Commerce App', ar: 'تطبيق تجارة إلكترونية'),
+    description: LocalizedText(
+      en: 'Shopping app with product catalog, cart, and checkout flow following a layered architecture.',
+      ar: 'تطبيق تسوق مع كتالوج المنتجات والسلة وتدفق الدفع وفق بنية طبقية.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — solo project',
+      ar: 'مطور Flutter — مشروع منفرد',
+    ),
+    impact: LocalizedText(
+      en: 'Reusable UI components and structured state management for a smooth shopping experience.',
+      ar: 'مكوّنات واجهة قابلة لإعادة الاستخدام وإدارة حالة منظمة لتجربة تسوق سلسة.',
+    ),
+    techStack: ['Flutter', 'Dart', 'Firebase'],
+    githubUrl: 'https://github.com/Mostafa7799/E-Commerce-App',
+  ),
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2021',
+    title: LocalizedText(en: 'Social App', ar: 'تطبيق تواصل اجتماعي'),
+    description: LocalizedText(
+      en: 'Social feed app with authentication, posts, and real-time updates backed by Firebase.',
+      ar: 'تطبيق تواصل مع تسجيل الدخول والمنشورات والتحديثات الفورية عبر Firebase.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — solo project',
+      ar: 'مطور Flutter — مشروع منفرد',
+    ),
+    impact: LocalizedText(
+      en: 'End-to-end auth and real-time data sync with a clean, responsive UI.',
+      ar: 'تسجيل دخول كامل ومزامنة بيانات فورية بواجهة نظيفة ومتجاوبة.',
+    ),
+    techStack: ['Flutter', 'Dart', 'Firebase'],
+    githubUrl: 'https://github.com/Mostafa7799/Social-App',
+  ),
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2021',
+    title: LocalizedText(en: 'News App', ar: 'تطبيق الأخبار'),
+    description: LocalizedText(
+      en: 'News reader that fetches live headlines across categories from a REST news API.',
+      ar: 'قارئ أخبار يجلب العناوين الحية عبر التصنيفات من واجهة REST للأخبار.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — solo project',
+      ar: 'مطور Flutter — مشروع منفرد',
+    ),
+    impact: LocalizedText(
+      en: 'Category tabs, search, and article webviews with graceful loading states.',
+      ar: 'تبويبات التصنيفات والبحث وعرض المقالات مع حالات تحميل سلسة.',
+    ),
+    techStack: ['Flutter', 'Dart', 'REST APIs'],
+    githubUrl: 'https://github.com/Mostafa7799/News-App',
+  ),
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2022',
+    title: LocalizedText(en: 'Grocery Store', ar: 'متجر البقالة'),
+    description: LocalizedText(
+      en: 'Grocery ordering app paired with a web admin panel for catalog and order management.',
+      ar: 'تطبيق طلب بقالة مع لوحة تحكم ويب لإدارة الكتالوج والطلبات.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — solo project',
+      ar: 'مطور Flutter — مشروع منفرد',
+    ),
+    impact: LocalizedText(
+      en: 'Shared codebase serving both mobile shopping and a web admin dashboard.',
+      ar: 'قاعدة كود موحّدة تخدم التسوق على الموبايل ولوحة تحكم ويب.',
+    ),
+    techStack: ['Flutter', 'Dart', 'Firebase', 'Web'],
+    githubUrl: 'https://github.com/Mostafa7799/Grocery_store',
+  ),
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2023',
+    title: LocalizedText(en: 'Educational Center', ar: 'المركز التعليمي'),
+    description: LocalizedText(
+      en: 'Learning management app for courses, students, and schedules with role-based access.',
+      ar: 'تطبيق إدارة تعليمية للكورسات والطلاب والجداول مع صلاحيات حسب الدور.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — solo project',
+      ar: 'مطور Flutter — مشروع منفرد',
+    ),
+    impact: LocalizedText(
+      en: 'Structured navigation and data models for managing courses and enrolment.',
+      ar: 'تنقل منظّم ونماذج بيانات لإدارة الكورسات والتسجيل.',
+    ),
+    techStack: ['Flutter', 'Dart', 'REST APIs'],
+    githubUrl: 'https://github.com/Mostafa7799/educational_center',
+  ),
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2023',
+    title: LocalizedText(en: 'Spotaya', ar: 'سبوتايا'),
+    description: LocalizedText(
+      en: 'Music streaming UI concept with playlists, player controls, and polished motion design.',
+      ar: 'واجهة بث موسيقي مع قوائم التشغيل وأدوات المشغّل وحركات متقنة.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — solo project',
+      ar: 'مطور Flutter — مشروع منفرد',
+    ),
+    impact: LocalizedText(
+      en: 'Custom animations and a refined player experience across screens.',
+      ar: 'حركات مخصصة وتجربة مشغّل متقنة عبر الشاشات.',
+    ),
+    techStack: ['Flutter', 'Dart', 'UI/UX'],
+    githubUrl: 'https://github.com/Mostafa7799/spotaya',
+  ),
+  ProjectItem(
+    category: ProjectCategory.openSource,
+    year: '2022',
+    title: LocalizedText(en: 'Coffee App UI', ar: 'واجهة تطبيق القهوة'),
+    description: LocalizedText(
+      en: 'Pixel-perfect coffee ordering UI showcasing layout, theming, and micro-interactions.',
+      ar: 'واجهة طلب قهوة دقيقة تُبرز التخطيط والثيم والتفاعلات الدقيقة.',
+    ),
+    role: LocalizedText(
+      en: 'Flutter Developer — UI project',
+      ar: 'مطور Flutter — مشروع واجهات',
+    ),
+    impact: LocalizedText(
+      en: 'Demonstrates strong attention to visual detail and responsive design.',
+      ar: 'يُظهر اهتماماً قوياً بالتفاصيل البصرية والتصميم المتجاوب.',
+    ),
+    techStack: ['Flutter', 'Dart', 'UI/UX'],
+    githubUrl: 'https://github.com/Mostafa7799/Coffee-App-UI',
+  ),
 ];
 
 const experiences = [

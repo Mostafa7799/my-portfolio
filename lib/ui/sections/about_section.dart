@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/portfolio_data.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/section_wrapper.dart';
 import '../widgets/section_title.dart';
@@ -26,17 +27,23 @@ class AboutSection extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .bodyLarge
-                  ?.copyWith(height: 1.75),
+                  ?.copyWith(height: 1.8),
             ),
           ),
-          const SizedBox(height: 36),
+          const SizedBox(height: 40),
           Wrap(
-            spacing: 24,
+            spacing: 20,
             runSpacing: 16,
             children: [
-              _StatBadge(value: '3+', label: l10n.t('stat_years'), primary: primary),
-              _StatBadge(value: '20+', label: l10n.t('stat_apps'), primary: primary),
-              _StatBadge(value: '11+', label: l10n.t('stat_projects'), primary: primary),
+              _StatBadge(
+                  target: 3, suffix: '+', label: l10n.t('stat_years'), primary: primary),
+              _StatBadge(
+                  target: 20, suffix: '+', label: l10n.t('stat_apps'), primary: primary),
+              _StatBadge(
+                  target: projects.length,
+                  suffix: '',
+                  label: l10n.t('stat_projects'),
+                  primary: primary),
             ],
           ),
         ],
@@ -47,38 +54,53 @@ class AboutSection extends StatelessWidget {
 
 class _StatBadge extends StatelessWidget {
   const _StatBadge({
-    required this.value,
+    required this.target,
+    required this.suffix,
     required this.label,
     required this.primary,
   });
-  final String value;
+  final int target;
+  final String suffix;
   final String label;
   final Color primary;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+      width: 160,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
       decoration: BoxDecoration(
-        color: primary.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(14),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [primary.withOpacity(0.10), primary.withOpacity(0.03)],
+        ),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: primary.withOpacity(0.22)),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            value,
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: primary,
-                  fontWeight: FontWeight.w800,
-                ),
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: target.toDouble()),
+            duration: const Duration(milliseconds: 1400),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, _) => Text(
+              '${value.round()}$suffix',
+              style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                    color: primary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 40,
+                  ),
+            ),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             label,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w500,
+                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                 ),
           ),
         ],

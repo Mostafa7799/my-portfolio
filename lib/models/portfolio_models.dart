@@ -9,6 +9,9 @@ class LocalizedText {
   String of(Locale locale) => locale.languageCode == 'ar' ? ar : en;
 }
 
+/// High-level grouping used by the projects filter.
+enum ProjectCategory { published, openSource }
+
 class ProjectItem {
   const ProjectItem({
     required this.title,
@@ -16,6 +19,8 @@ class ProjectItem {
     required this.role,
     required this.impact,
     required this.techStack,
+    this.category = ProjectCategory.published,
+    this.year,
     this.githubUrl,
     this.demoUrl,
     this.appStoreUrl,
@@ -28,13 +33,20 @@ class ProjectItem {
   final LocalizedText role;
   final LocalizedText impact;
   final List<String> techStack;
+  final ProjectCategory category;
+
+  /// Optional year label shown on the card (e.g. '2024').
+  final String? year;
   final String? githubUrl;
   final String? demoUrl;
   final String? appStoreUrl;
   final String? playStoreUrl;
+
   /// Optional override image URL. When null the app icon is fetched from
   /// the App Store (via iTunes API) or a branded placeholder is shown.
   final String? imageUrl;
+
+  bool get isPublished => category == ProjectCategory.published;
 }
 
 class ExperienceItem {

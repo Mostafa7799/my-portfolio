@@ -44,7 +44,8 @@ class _ContactSectionState extends State<ContactSection> {
             direction: isCompact ? Axis.vertical : Axis.horizontal,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
+              _Flexible(
+                compact: isCompact,
                 flex: 3,
                 child: Form(
                   key: _formKey,
@@ -127,7 +128,8 @@ class _ContactSectionState extends State<ContactSection> {
               ),
               SizedBox(
                   width: isCompact ? 0 : 40, height: isCompact ? 28 : 0),
-              Expanded(
+              _Flexible(
+                compact: isCompact,
                 flex: 2,
                 child: Container(
                   padding: const EdgeInsets.all(20),
@@ -177,6 +179,28 @@ class _ContactSectionState extends State<ContactSection> {
         ],
       ),
     );
+  }
+}
+
+/// Expands its child along the main axis in the horizontal (wide) layout,
+/// and stretches to full width in the compact (vertical) layout — avoiding
+/// the unbounded-height error that `Expanded` causes inside a vertical Flex.
+class _Flexible extends StatelessWidget {
+  const _Flexible({
+    required this.compact,
+    required this.flex,
+    required this.child,
+  });
+  final bool compact;
+  final int flex;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (compact) {
+      return SizedBox(width: double.infinity, child: child);
+    }
+    return Expanded(flex: flex, child: child);
   }
 }
 
