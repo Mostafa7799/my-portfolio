@@ -25,3 +25,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/cv/Mostafa_Mahmoud_Flutter_Developer.pdf
+    - assets/images/

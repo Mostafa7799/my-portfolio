@@ -28,6 +28,7 @@ class ProjectItem {
     this.appStoreUrl,
     this.playStoreUrl,
     this.imageUrl,
+    this.assetIcon,
   });
 
   final LocalizedText title;
@@ -53,6 +54,10 @@ class ProjectItem {
   /// Optional override image URL. When null the app icon is fetched from
   /// the App Store (via iTunes API) or a branded placeholder is shown.
   final String? imageUrl;
+
+  /// Bundled app-icon asset (e.g. 'assets/images/ecs.png'). Preferred over
+  /// any network source so icons always render (offline / no CORS issues).
+  final String? assetIcon;
 
   bool get isPublished => category == ProjectCategory.published;
 }

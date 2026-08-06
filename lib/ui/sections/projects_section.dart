@@ -360,6 +360,8 @@ class _AppImageBanner extends StatefulWidget {
 }
 
 class _AppImageBannerState extends State<_AppImageBanner> {
+  static const bannerHeight = 128.0;
+
   String? _artworkUrl;
   bool _loading = true;
 
@@ -370,13 +372,12 @@ class _AppImageBannerState extends State<_AppImageBanner> {
   }
 
   Future<void> _load() async {
-    if (widget.project.imageUrl != null) {
-      setState(() {
-        _artworkUrl = widget.project.imageUrl;
-        _loading = false;
-      });
+    // Bundled asset or explicit image URL need no network lookup.
+    if (widget.project.assetIcon != null || widget.project.imageUrl != null) {
+      setState(() => _loading = false);
       return;
     }
+    // Otherwise try the App Store artwork (iTunes) at runtime.
     if (widget.project.appStoreUrl != null) {
       final url = await fetchItunesArtwork(widget.project.appStoreUrl!);
       if (mounted) {
@@ -390,10 +391,53 @@ class _AppImageBannerState extends State<_AppImageBanner> {
     }
   }
 
+  /// Blurred-cover background + centred sharp icon, shared by asset & network.
+  Widget _iconBanner(ImageProvider provider) {
+    return SizedBox(
+      height: bannerHeight,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image(
+            image: provider,
+            fit: BoxFit.cover,
+            color: Colors.black26,
+            colorBlendMode: BlendMode.darken,
+            errorBuilder: (_, __, ___) => _Placeholder(
+                project: widget.project,
+                primary: widget.primary,
+                height: bannerHeight),
+          ),
+          Center(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: Image(
+                image: provider,
+                width: 84,
+                height: 84,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) =>
+                    Icon(Icons.apps_rounded, size: 52, color: widget.primary),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    const bannerHeight = 128.0;
-
+    // 1. Bundled asset icon (preferred — always available).
+    if (widget.project.assetIcon != null) {
+      return _iconBanner(AssetImage(widget.project.assetIcon!));
+    }
+    // 2. Explicit override image URL.
+    if (widget.project.imageUrl != null) {
+      return _iconBanner(NetworkImage(widget.project.imageUrl!));
+    }
+    // 3. Still fetching App Store artwork.
     if (_loading) {
       return Container(
         height: bannerHeight,
@@ -407,40 +451,10 @@ class _AppImageBannerState extends State<_AppImageBanner> {
         ),
       );
     }
-
+    // 4. Fetched artwork, or 5. branded monogram placeholder.
     if (_artworkUrl != null) {
-      return SizedBox(
-        height: bannerHeight,
-        width: double.infinity,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.network(
-              _artworkUrl!,
-              fit: BoxFit.cover,
-              color: Colors.black26,
-              colorBlendMode: BlendMode.darken,
-              errorBuilder: (_, __, ___) =>
-                  _Placeholder(project: widget.project, primary: widget.primary, height: bannerHeight),
-            ),
-            Center(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Image.network(
-                  _artworkUrl!,
-                  width: 84,
-                  height: 84,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) =>
-                      Icon(Icons.apps_rounded, size: 52, color: widget.primary),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
+      return _iconBanner(NetworkImage(_artworkUrl!));
     }
-
     return _Placeholder(
         project: widget.project, primary: widget.primary, height: bannerHeight);
   }

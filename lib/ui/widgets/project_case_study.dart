@@ -77,13 +77,16 @@ class _CaseStudyBody extends StatelessWidget {
                   color: Colors.white.withOpacity(0.18),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(
-                  project.isPublished
-                      ? Icons.phone_iphone_rounded
-                      : Icons.code_rounded,
-                  color: Colors.white,
-                  size: 28,
-                ),
+                clipBehavior: Clip.antiAlias,
+                child: project.assetIcon != null
+                    ? Image.asset(project.assetIcon!, fit: BoxFit.cover)
+                    : Icon(
+                        project.isPublished
+                            ? Icons.phone_iphone_rounded
+                            : Icons.code_rounded,
+                        color: Colors.white,
+                        size: 28,
+                      ),
               ),
               const SizedBox(width: 16),
               Expanded(

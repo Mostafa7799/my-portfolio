@@ -76,6 +76,7 @@ final projects = <ProjectItem>[
       _f('Full ERP module access on mobile', 'الوصول الكامل لوحدات ERP على الموبايل'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    assetIcon: 'assets/images/nextapp.png',
     appStoreUrl: 'https://apps.apple.com/us/app/nextapp-ecs/id6449401732',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=mobi.nextapp.next_app',
   ),
@@ -100,6 +101,7 @@ final projects = <ProjectItem>[
       _f('Admin dashboards', 'لوحات تحكم للمديرين'),
     ],
     techStack: const ['Flutter', 'Dart', 'Firebase', 'REST APIs'],
+    assetIcon: 'assets/images/ecs.png',
     appStoreUrl: 'https://apps.apple.com/us/app/ecs/id6740812589',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.erpcloud.systems.app',
   ),
@@ -124,6 +126,7 @@ final projects = <ProjectItem>[
       _f('Integrated shipping modules', 'وحدات شحن متكاملة'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    assetIcon: 'assets/images/trendy.png',
     appStoreUrl: 'https://apps.apple.com/us/app/treandy/id6745932547',
   ),
   ProjectItem(
@@ -147,6 +150,7 @@ final projects = <ProjectItem>[
       _f('HR workflow automation', 'أتمتة سير عمل الموارد البشرية'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Maps', 'Geofencing'],
+    assetIcon: 'assets/images/khadamati.png',
     appStoreUrl: 'https://apps.apple.com/us/app/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%8A-%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%88%D8%B3%D9%8A%D8%A9/id6741025115',
   ),
   ProjectItem(
@@ -170,6 +174,7 @@ final projects = <ProjectItem>[
       _f('Field-team CRM', 'نظام CRM للفرق الميدانية'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    assetIcon: 'assets/images/purepower.png',
     appStoreUrl: 'https://apps.apple.com/us/app/pure-power/id6752708303',
   ),
   ProjectItem(
@@ -192,6 +197,7 @@ final projects = <ProjectItem>[
       _f('Secure peer sharing', 'مشاركة آمنة بين المستخدمين'),
     ],
     techStack: const ['Flutter', 'Dart', 'Firebase'],
+    assetIcon: 'assets/images/shari.png',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.soultech.shari',
   ),
   ProjectItem(
@@ -214,6 +220,7 @@ final projects = <ProjectItem>[
       _f('Streamlined checkout flow', 'تدفق دفع مبسّط'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs'],
+    assetIcon: 'assets/images/eat.png',
     appStoreUrl: 'https://apps.apple.com/us/app/e-a-t/id6642673181',
   ),
   ProjectItem(
@@ -236,6 +243,7 @@ final projects = <ProjectItem>[
       _f('Optimized daily sales flow', 'تحسين تدفق المبيعات اليومي'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Bluetooth'],
+    assetIcon: 'assets/images/alkhabbaz.png',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.alkhabbaz.system',
   ),
   ProjectItem(
