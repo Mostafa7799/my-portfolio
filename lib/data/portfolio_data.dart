@@ -21,6 +21,41 @@ LocalizedText _f(String en, String ar) => LocalizedText(en: en, ar: ar);
 
 final projects = <ProjectItem>[
   ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'HSG', ar: 'HSG'),
+    description: const LocalizedText(
+      en: 'ERP / business management app streamlining core operations on mobile. Currently in active development.',
+      ar: 'تطبيق ERP لإدارة الأعمال يبسّط العمليات الأساسية على الموبايل. قيد التطوير حالياً.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'In progress — building core business modules, workflows, and dashboards.',
+      ar: 'قيد التنفيذ — بناء الوحدات الأساسية وسير العمل ولوحات التحكم.',
+    ),
+    underDevelopment: true,
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'Albarka', ar: 'البركة'),
+    description: const LocalizedText(
+      en: 'Business management mobile app for Albarka, digitising day-to-day operations.',
+      ar: 'تطبيق موبايل لإدارة أعمال البركة، لرقمنة العمليات اليومية.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Delivered a clean, responsive mobile experience for core business workflows.',
+      ar: 'تقديم تجربة موبايل نظيفة ومتجاوبة لسير العمل الأساسي.',
+    ),
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+  ),
+  ProjectItem(
     title: const LocalizedText(en: 'Next App', ar: 'نكست آب'),
     description: const LocalizedText(
       en: 'Mobile version of ERPNext enabling seamless access to ERP functionalities on the go.',
@@ -273,33 +308,6 @@ final projects = <ProjectItem>[
   // ── Open-source case studies (GitHub) ────────────────────────────────────
   ProjectItem(
     category: ProjectCategory.openSource,
-    year: '2024',
-    title: const LocalizedText(en: 'Active eCommerce', ar: 'أكتيف إي-كوميرس'),
-    description: const LocalizedText(
-      en: 'Full-featured e-commerce app built on the Active eCommerce platform with a cleanly layered architecture.',
-      ar: 'تطبيق تجارة إلكترونية متكامل مبني على منصة Active eCommerce ببنية طبقية نظيفة.',
-    ),
-    role: const LocalizedText(
-      en: 'Flutter Developer — full app',
-      ar: 'مطور Flutter — تطبيق كامل',
-    ),
-    impact: const LocalizedText(
-      en: 'Repository/service layered architecture with Provider state management and multi-language support.',
-      ar: 'بنية طبقية (Repository/Service) مع إدارة حالة عبر Provider ودعم متعدد اللغات.',
-    ),
-    features: [
-      _f('Product catalog with categories & search', 'كتالوج منتجات مع التصنيفات والبحث'),
-      _f('Cart & full checkout flow', 'سلة وتدفق دفع كامل'),
-      _f('Provider-based state management', 'إدارة الحالة عبر Provider'),
-      _f('Repository / service layered architecture', 'بنية طبقية Repository / Service'),
-      _f('Multi-language localization', 'دعم متعدد اللغات'),
-      _f('Firebase integration', 'تكامل مع Firebase'),
-    ],
-    techStack: const ['Flutter', 'Dart', 'Provider', 'Firebase', 'REST APIs'],
-    githubUrl: 'https://github.com/Mostafa7799/echo10th_app',
-  ),
-  ProjectItem(
-    category: ProjectCategory.openSource,
     year: '2022',
     title: const LocalizedText(en: 'Grocery Store', ar: 'متجر البقالة'),
     description: const LocalizedText(
@@ -322,31 +330,6 @@ final projects = <ProjectItem>[
     ],
     techStack: const ['Flutter', 'Dart', 'Firebase', 'Web'],
     githubUrl: 'https://github.com/Mostafa7799/Grocery_store',
-  ),
-  ProjectItem(
-    category: ProjectCategory.openSource,
-    year: '2023',
-    title: const LocalizedText(en: 'Spotaya', ar: 'سبوتايا'),
-    description: const LocalizedText(
-      en: 'Music streaming app with playlists, a full-screen player, and polished motion design.',
-      ar: 'تطبيق بث موسيقي مع قوائم التشغيل ومشغّل بملء الشاشة وحركات متقنة.',
-    ),
-    role: const LocalizedText(
-      en: 'Flutter Developer — solo project',
-      ar: 'مطور Flutter — مشروع منفرد',
-    ),
-    impact: const LocalizedText(
-      en: 'Rich media UI with custom animations and a smooth, responsive player experience.',
-      ar: 'واجهة وسائط غنية بحركات مخصصة وتجربة مشغّل سلسة ومتجاوبة.',
-    ),
-    features: [
-      _f('Playlists & music library', 'قوائم التشغيل ومكتبة الموسيقى'),
-      _f('Full-screen player with controls', 'مشغّل بملء الشاشة مع أدوات التحكم'),
-      _f('Custom animations & transitions', 'حركات وانتقالات مخصصة'),
-      _f('Rich media-focused UI', 'واجهة غنية بالوسائط'),
-    ],
-    techStack: const ['Flutter', 'Dart', 'UI/UX', 'Animations'],
-    githubUrl: 'https://github.com/Mostafa7799/spotaya',
   ),
 ];
 

@@ -21,6 +21,7 @@ class ProjectItem {
     required this.techStack,
     this.features = const [],
     this.category = ProjectCategory.published,
+    this.underDevelopment = false,
     this.year,
     this.githubUrl,
     this.demoUrl,
@@ -38,6 +39,9 @@ class ProjectItem {
   /// Key features / responsibilities shown in the case-study detail view.
   final List<LocalizedText> features;
   final ProjectCategory category;
+
+  /// When true the project is flagged as work-in-progress in the UI.
+  final bool underDevelopment;
 
   /// Optional year label shown on the card (e.g. '2024').
   final String? year;

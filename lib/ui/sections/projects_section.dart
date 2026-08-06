@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/portfolio_models.dart';
 import '../../utils/app_icon_service.dart';
 import '../../utils/link_utils.dart';
+import '../theme/app_theme.dart';
 import '../widgets/project_case_study.dart';
 import '../widgets/section_wrapper.dart';
 import '../widgets/section_title.dart';
@@ -457,21 +458,87 @@ class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isOpenSource = !project.isPublished;
+    final initial = project.title.en.characters.isEmpty
+        ? '?'
+        : project.title.en.characters.first.toUpperCase();
     return Container(
       height: height,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [primary.withOpacity(0.16), primary.withOpacity(0.04)],
+          colors: [primary.withOpacity(0.18), primary.withOpacity(0.05)],
         ),
       ),
-      alignment: Alignment.center,
-      child: Icon(
-        isOpenSource ? Icons.code_rounded : Icons.phone_android_rounded,
-        size: 46,
-        color: primary.withOpacity(0.55),
+      child: Stack(
+        children: [
+          // Monogram icon tile
+          Center(
+            child: Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [primary, AppTheme.accentViolet],
+                ),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: primary.withOpacity(0.3),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                initial,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+          if (project.underDevelopment)
+            PositionedDirectional(
+              top: 10,
+              start: 10,
+              child: _DevBadge(),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small amber "Under Development" pill.
+class _DevBadge extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppTheme.accentAmber.withOpacity(0.95),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.construction_rounded, size: 13, color: Colors.white),
+          const SizedBox(width: 5),
+          Text(
+            context.l10n.t('under_development'),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -98,17 +98,23 @@ class _CaseStudyBody extends StatelessWidget {
                           ?.copyWith(color: Colors.white),
                     ),
                     const SizedBox(height: 4),
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
                       children: [
-                        _HeaderTag(
-                          label: project.isPublished
-                              ? l10n.t('filter_published')
-                              : l10n.t('filter_opensource'),
-                        ),
-                        if (project.year != null) ...[
-                          const SizedBox(width: 8),
+                        if (!project.underDevelopment)
+                          _HeaderTag(
+                            label: project.isPublished
+                                ? l10n.t('filter_published')
+                                : l10n.t('filter_opensource'),
+                          ),
+                        if (project.year != null)
                           _HeaderTag(label: project.year!),
-                        ],
+                        if (project.underDevelopment)
+                          _HeaderTag(
+                            label: l10n.t('under_development'),
+                            icon: Icons.construction_rounded,
+                          ),
                       ],
                     ),
                   ],
@@ -209,8 +215,9 @@ class _CaseStudyBody extends StatelessWidget {
 }
 
 class _HeaderTag extends StatelessWidget {
-  const _HeaderTag({required this.label});
+  const _HeaderTag({required this.label, this.icon});
   final String label;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -220,13 +227,22 @@ class _HeaderTag extends StatelessWidget {
         color: Colors.white.withOpacity(0.2),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 13, color: Colors.white),
+            const SizedBox(width: 5),
+          ],
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }
