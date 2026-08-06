@@ -25,9 +25,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
   final _sectionKeys = {
     'home': GlobalKey(),
     'about': GlobalKey(),
+    'experience': GlobalKey(),
     'skills': GlobalKey(),
     'projects': GlobalKey(),
-    'experience': GlobalKey(),
     'contact': GlobalKey(),
   };
 
@@ -88,9 +88,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
     final navItems = [
       NavItem(id: 'home', label: l10n.t('nav_home')),
       NavItem(id: 'about', label: l10n.t('nav_about')),
+      NavItem(id: 'experience', label: l10n.t('nav_experience')),
       NavItem(id: 'skills', label: l10n.t('nav_skills')),
       NavItem(id: 'projects', label: l10n.t('nav_projects')),
-      NavItem(id: 'experience', label: l10n.t('nav_experience')),
       NavItem(id: 'contact', label: l10n.t('nav_contact')),
     ];
 
@@ -115,12 +115,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     child: HeroSection(onNavigate: _scrollTo),
                   ),
                   KeyedSubtree(key: _sectionKeys['about'], child: const AboutSection()),
-                  KeyedSubtree(key: _sectionKeys['skills'], child: const SkillsSection()),
-                  KeyedSubtree(key: _sectionKeys['projects'], child: const ProjectsSection()),
                   KeyedSubtree(
                     key: _sectionKeys['experience'],
                     child: const ExperienceSection(),
                   ),
+                  KeyedSubtree(key: _sectionKeys['skills'], child: const SkillsSection()),
+                  KeyedSubtree(key: _sectionKeys['projects'], child: const ProjectsSection()),
                   KeyedSubtree(key: _sectionKeys['contact'], child: const ContactSection()),
                   const FooterSection(),
                 ],

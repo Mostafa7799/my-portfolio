@@ -42,17 +42,36 @@ final projects = <ProjectItem>[
     year: '2025',
     title: const LocalizedText(en: 'Albarka', ar: 'البركة'),
     description: const LocalizedText(
-      en: 'Business management mobile app for Albarka, digitising day-to-day operations.',
-      ar: 'تطبيق موبايل لإدارة أعمال البركة، لرقمنة العمليات اليومية.',
+      en: 'Business management mobile app digitising day-to-day operations. Currently in active development.',
+      ar: 'تطبيق موبايل لإدارة الأعمال ورقمنة العمليات اليومية. قيد التطوير حالياً.',
     ),
     role: const LocalizedText(
       en: 'Flutter Developer — end-to-end delivery',
       ar: 'مطور Flutter — تسليم كامل',
     ),
     impact: const LocalizedText(
-      en: 'Delivered a clean, responsive mobile experience for core business workflows.',
-      ar: 'تقديم تجربة موبايل نظيفة ومتجاوبة لسير العمل الأساسي.',
+      en: 'In progress — building core business modules and a clean, responsive mobile experience.',
+      ar: 'قيد التنفيذ — بناء الوحدات الأساسية وتجربة موبايل نظيفة ومتجاوبة.',
     ),
+    underDevelopment: true,
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'Happy Home', ar: 'هابي هوم'),
+    description: const LocalizedText(
+      en: 'Home services / smart-home mobile app streamlining everyday household needs. Currently in active development.',
+      ar: 'تطبيق خدمات منزلية يبسّط احتياجات المنزل اليومية. قيد التطوير حالياً.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'In progress — building core features, booking flows, and a polished user experience.',
+      ar: 'قيد التنفيذ — بناء الميزات الأساسية وتدفقات الحجز وتجربة مستخدم متقنة.',
+    ),
+    underDevelopment: true,
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
   ProjectItem(
