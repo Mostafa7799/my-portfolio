@@ -106,38 +106,31 @@ class _HeroAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final primary = Theme.of(context).colorScheme.primary;
     return SizedBox(
-      width: 240,
-      height: 240,
+      width: 180,
+      height: 180,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Glow ring
+          // Border ring — single color.
           Container(
-            width: 220,
-            height: 220,
+            width: 168,
+            height: 168,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: SweepGradient(
-                colors: [
-                  primary,
-                  AppTheme.accentViolet,
-                  AppTheme.accentAmber,
-                  primary,
-                ],
-              ),
+              border: Border.all(color: primary, width: 3),
               boxShadow: [
                 BoxShadow(
-                  color: primary.withOpacity(0.35),
-                  blurRadius: 40,
-                  spreadRadius: 4,
+                  color: primary.withOpacity(0.25),
+                  blurRadius: 20,
+                  spreadRadius: 2,
                 ),
               ],
             ),
           ),
           // Inner circle with profile photo.
           Container(
-            width: 204,
-            height: 204,
+            width: 156,
+            height: 156,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Theme.of(context).scaffoldBackgroundColor,
@@ -146,18 +139,18 @@ class _HeroAvatar extends StatelessWidget {
             child: ClipOval(
               child: Image.asset(
                 'assets/images/personal-image.png',
-                width: 204,
-                height: 204,
+                width: 156,
+                height: 156,
                 fit: BoxFit.cover,
               ),
             ),
           ),
           // Flutter badge
           Positioned(
-            bottom: 8,
-            right: 8,
+            bottom: 4,
+            right: 4,
             child: Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Theme.of(context).cardColor,
@@ -168,7 +161,7 @@ class _HeroAvatar extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Icon(Icons.flutter_dash, size: 26, color: primary),
+              child: Icon(Icons.flutter_dash, size: 20, color: primary),
             ),
           ),
         ],
