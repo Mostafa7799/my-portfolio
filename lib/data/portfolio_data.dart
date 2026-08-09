@@ -341,6 +341,11 @@ final projects = <ProjectItem>[
       en: 'Delivered a tailored business app on a proven internal ERP platform.',
       ar: 'تقديم تطبيق أعمال مخصص مبني على منصة ERP داخلية مثبتة الجودة.',
     ),
+    features: [
+      _f('White-label branding on a shared ERP core', 'واجهة مخصصة بالعلامة التجارية على نواة ERP مشتركة'),
+      _f('Task & attendance management', 'إدارة المهام والحضور'),
+      _f('Admin dashboards', 'لوحات تحكم للمديرين'),
+    ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
     assetIcon: 'assets/images/eldossary.png',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=ecs.nextapp.eldossary',
@@ -362,6 +367,11 @@ final projects = <ProjectItem>[
       en: 'In progress — building core business modules and a clean, responsive mobile experience.',
       ar: 'قيد التنفيذ — بناء الوحدات الأساسية وتجربة موبايل نظيفة ومتجاوبة.',
     ),
+    features: [
+      _f('Core business module management', 'إدارة الوحدات الأساسية للأعمال'),
+      _f('Responsive, mobile-first UI', 'واجهة متجاوبة مخصصة للموبايل'),
+      _f('Role-based access', 'صلاحيات حسب الدور'),
+    ],
     underDevelopment: true,
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
@@ -380,6 +390,11 @@ final projects = <ProjectItem>[
       en: 'In progress — building core business modules, workflows, and dashboards.',
       ar: 'قيد التنفيذ — بناء الوحدات الأساسية وسير العمل ولوحات التحكم.',
     ),
+    features: [
+      _f('ERP workflow automation', 'أتمتة سير عمل ERP'),
+      _f('Operational dashboards', 'لوحات تحكم للعمليات'),
+      _f('Streamlined core business operations', 'تبسيط العمليات الأساسية للأعمال'),
+    ],
     underDevelopment: true,
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
@@ -398,6 +413,11 @@ final projects = <ProjectItem>[
       en: 'In progress — building core features, booking flows, and a polished user experience.',
       ar: 'قيد التنفيذ — بناء الميزات الأساسية وتدفقات الحجز وتجربة مستخدم متقنة.',
     ),
+    features: [
+      _f('Home-service booking flows', 'تدفقات حجز الخدمات المنزلية'),
+      _f('Smart-home service categories', 'فئات خدمات المنزل الذكي'),
+      _f('Polished, streamlined UX', 'تجربة مستخدم متقنة ومبسطة'),
+    ],
     underDevelopment: true,
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
   ),
@@ -415,10 +435,14 @@ const experiences = [
       en: 'Developed and maintained production mobile apps in Flutter; shipped new features and improved UX. '
           'Managed end-to-end delivery from concept to store launch. Enhanced key applications such as '
           'NextApp, Alkhabbaz, and ClassA through data-driven feature updates and UX improvements. '
-          'Ensured high code quality through unit testing, clean architecture, and continuous code review.',
+          'Ensured high code quality through unit testing, clean architecture, and continuous code review. '
+          'Leading the mobile department, setting architectural standards and reviewing team pull requests. '
+          'Mentoring junior developers and coordinating sprint planning to keep delivery predictable across apps.',
       ar: 'تطوير وصيانة تطبيقات موبايل إنتاجية بـ Flutter وإطلاق ميزات جديدة وتحسين تجربة المستخدم. '
           'إدارة دورة التسليم الكاملة من الفكرة إلى المتجر. تطوير تطبيقات NextApp وAlkhabbaz وClassA. '
-          'ضمان جودة الكود عبر الاختبارات الوحدوية والبنية النظيفة ومراجعة الكود المستمرة.',
+          'ضمان جودة الكود عبر الاختبارات الوحدوية والبنية النظيفة ومراجعة الكود المستمرة. '
+          'قيادة قسم الموبايل وتحديد المعايير المعمارية ومراجعة طلبات الدمج (Pull Requests) لفريق العمل. '
+          'توجيه المطورين الجدد وتنظيم تخطيط السبرنتات لضمان انتظام التسليم عبر جميع التطبيقات.',
     ),
   ),
   ExperienceItem(
