@@ -134,10 +134,7 @@ class _HeroAvatar extends StatelessWidget {
               ],
             ),
           ),
-          // Inner circle with monogram.
-          // To use a real photo: place it in assets/images/profile.jpg,
-          // declare the folder in pubspec.yaml, and swap the child below for
-          // ClipOval(child: Image.asset('assets/images/profile.jpg', fit: BoxFit.cover)).
+          // Inner circle with profile photo.
           Container(
             width: 204,
             height: 204,
@@ -146,18 +143,12 @@ class _HeroAvatar extends StatelessWidget {
               color: Theme.of(context).scaffoldBackgroundColor,
             ),
             alignment: Alignment.center,
-            child: ShaderMask(
-              shaderCallback: (rect) => LinearGradient(
-                colors: [primary, AppTheme.accentViolet],
-              ).createShader(rect),
-              child: const Text(
-                'MM',
-                style: TextStyle(
-                  fontSize: 76,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white,
-                  letterSpacing: -2,
-                ),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/images/personal-image.png',
+                width: 204,
+                height: 204,
+                fit: BoxFit.cover,
               ),
             ),
           ),
