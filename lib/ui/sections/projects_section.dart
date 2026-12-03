@@ -10,7 +10,7 @@ import '../widgets/project_case_study.dart';
 import '../widgets/section_wrapper.dart';
 import '../widgets/section_title.dart';
 
-enum _Filter { all, published, openSource }
+enum _Filter { all, published }
 
 class ProjectsSection extends StatefulWidget {
   const ProjectsSection({super.key});
@@ -30,10 +30,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         return projects
             .where((p) => p.isPublished && !p.underDevelopment)
             .toList();
-      case _Filter.openSource:
-        return projects
-            .where((p) => p.category == ProjectCategory.openSource)
-            .toList();
     }
   }
 
@@ -48,8 +44,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
             : 3;
     final publishedCount =
         projects.where((p) => p.isPublished && !p.underDevelopment).length;
-    final openCount =
-        projects.where((p) => p.category == ProjectCategory.openSource).length;
 
     return SectionWrapper(
       background: Theme.of(context).colorScheme.surfaceContainerLowest,
@@ -79,11 +73,6 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                 label: '${l10n.t('filter_published')} · $publishedCount',
                 selected: _filter == _Filter.published,
                 onTap: () => setState(() => _filter = _Filter.published),
-              ),
-              _FilterChip(
-                label: '${l10n.t('filter_opensource')} · $openCount',
-                selected: _filter == _Filter.openSource,
-                onTap: () => setState(() => _filter = _Filter.openSource),
               ),
             ],
           ),
@@ -295,35 +284,43 @@ class _ProjectCardState extends State<_ProjectCard> {
                     // ── Store / source buttons ──────────────────────────
                     Row(
                       children: [
-                        if (widget.project.appStoreUrl != null)
-                          _StoreBadge(
-                            label: l10n.t('project_app_store'),
-                            icon: Icons.apple_rounded,
-                            url: widget.project.appStoreUrl!,
-                            color: primary,
+                        Expanded(
+                          child: Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: [
+                              if (widget.project.appStoreUrl != null)
+                                _StoreBadge(
+                                  label: l10n.t('project_app_store'),
+                                  icon: Icons.apple_rounded,
+                                  url: widget.project.appStoreUrl!,
+                                  color: primary,
+                                ),
+                              if (widget.project.playStoreUrl != null)
+                                _StoreBadge(
+                                  label: l10n.t('project_play_store'),
+                                  icon: Icons.android_rounded,
+                                  url: widget.project.playStoreUrl!,
+                                  color: Theme.of(context).colorScheme.tertiary,
+                                ),
+                              if (widget.project.githubUrl != null)
+                                _StoreBadge(
+                                  label: l10n.t('project_source'),
+                                  icon: Icons.code_rounded,
+                                  url: widget.project.githubUrl!,
+                                  color: Theme.of(context).colorScheme.secondary,
+                                ),
+                              if (widget.project.demoUrl != null)
+                                _StoreBadge(
+                                  label: l10n.t('project_demo'),
+                                  icon: Icons.open_in_new_rounded,
+                                  url: widget.project.demoUrl!,
+                                  color: Theme.of(context).colorScheme.secondary,
+                                ),
+                            ],
                           ),
-                        if (widget.project.playStoreUrl != null)
-                          _StoreBadge(
-                            label: l10n.t('project_play_store'),
-                            icon: Icons.android_rounded,
-                            url: widget.project.playStoreUrl!,
-                            color: Theme.of(context).colorScheme.tertiary,
-                          ),
-                        if (widget.project.githubUrl != null)
-                          _StoreBadge(
-                            label: l10n.t('project_source'),
-                            icon: Icons.code_rounded,
-                            url: widget.project.githubUrl!,
-                            color: Theme.of(context).colorScheme.secondary,
-                          ),
-                        if (widget.project.demoUrl != null)
-                          _StoreBadge(
-                            label: l10n.t('project_demo'),
-                            icon: Icons.open_in_new_rounded,
-                            url: widget.project.demoUrl!,
-                            color: Theme.of(context).colorScheme.secondary,
-                          ),
-                        const Spacer(),
+                        ),
+                        const SizedBox(width: 6),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -578,9 +575,7 @@ class _StoreBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 6),
-      child: InkWell(
+    return InkWell(
         borderRadius: BorderRadius.circular(8),
         onTap: () => openExternalLink(url),
         child: Container(
@@ -606,7 +601,6 @@ class _StoreBadge extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }

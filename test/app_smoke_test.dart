@@ -42,9 +42,9 @@ void main() {
     final controller = AppSettingsController();
     await pumpAtDesktop(tester, PortfolioApp(controller: controller));
 
-    // Filter chips include the count suffix, so match by prefix.
-    expect(find.textContaining('All'), findsWidgets);
-    expect(find.textContaining('Published · 12'), findsOneWidget);
-    expect(find.textContaining('Open Source · 1'), findsOneWidget);
+    // Filter chips include the count suffix; Open Source tab is removed.
+    expect(find.textContaining('All · 23'), findsOneWidget);
+    expect(find.textContaining('Published · 20'), findsOneWidget);
+    expect(find.textContaining('Open Source'), findsNothing);
   });
 }

@@ -24,7 +24,7 @@ class AppLocalizations {
       'hero_subtitle':
           'I architect, scale, and ship production iOS and Android apps with Flutter. 20+ production releases across the App Store, Google Play, and Huawei AppGallery — spanning ERP, fintech/HR, e-commerce, and field-service.',
       'projects_subtitle':
-          'A selection of production apps and open-source work — filter by type below.',
+          'A selection of production mobile apps shipped to the App Store and Google Play — filter by status below.',
       'filter_all': 'All',
       'filter_published': 'Published',
       'filter_opensource': 'Open Source',
@@ -88,7 +88,7 @@ class AppLocalizations {
       'hero_subtitle':
           'أصمّم وأطوّر تطبيقات موبايل إنتاجية وقابلة للتوسع لنظامي iOS و Android باستخدام Flutter. أكثر من 20 إصداراً إنتاجياً على App Store و Google Play و Huawei AppGallery — في مجالات ERP والموارد البشرية والتجارة الإلكترونية والخدمات الميدانية.',
       'projects_subtitle':
-          'مجموعة مختارة من التطبيقات الإنتاجية والأعمال مفتوحة المصدر — صنّف حسب النوع أدناه.',
+          'مجموعة مختارة من تطبيقات الموبايل الإنتاجية المنشورة على App Store و Google Play — صنّف أدناه.',
       'filter_all': 'الكل',
       'filter_published': 'منشور',
       'filter_opensource': 'مفتوح المصدر',

@@ -102,6 +102,7 @@ final projects = <ProjectItem>[
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
     assetIcon: 'assets/images/trendy.png',
     appStoreUrl: 'https://apps.apple.com/us/app/treandy/id6745932547',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.trendy.store',
   ),
   ProjectItem(
     title: const LocalizedText(en: 'Khadamati (خدماتي)', ar: 'خدماتي'),
@@ -196,6 +197,7 @@ final projects = <ProjectItem>[
     techStack: const ['Flutter', 'Dart', 'REST APIs'],
     assetIcon: 'assets/images/eat.png',
     appStoreUrl: 'https://apps.apple.com/us/app/e-a-t/id6642673181',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.eat_app.eat_app',
   ),
   ProjectItem(
     title: const LocalizedText(en: 'Alkhabbaz', ar: 'الخباز'),
@@ -241,7 +243,7 @@ final projects = <ProjectItem>[
       _f('10+ features delivered', 'أكثر من 10 ميزات مُنجزة'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'WebRTC'],
-    githubUrl: 'https://github.com/Mostafa7799/Asen',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.asen.asen',
   ),
   ProjectItem(
     year: '2025',
@@ -266,6 +268,7 @@ final projects = <ProjectItem>[
     techStack: const ['Flutter', 'Dart', 'REST APIs'],
     assetIcon: 'assets/images/elsherbiny.png',
     appStoreUrl: 'https://apps.apple.com/us/app/elsherbiny-brothers/id6752607185',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=ecs.elsherbiny.brothers',
   ),
   ProjectItem(
     year: '2025',
@@ -291,6 +294,7 @@ final projects = <ProjectItem>[
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
     assetIcon: 'assets/images/mydefi.png',
     appStoreUrl: 'https://apps.apple.com/us/app/mydefi/id6776258603',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=ecss.MyDEFI.hr',
   ),
   ProjectItem(
     year: '2025',
@@ -317,31 +321,197 @@ final projects = <ProjectItem>[
     playStoreUrl: 'https://play.google.com/store/apps/details?id=ecs.nextapp.eldossary',
   ),
 
-  // ── Open source ──────────────────────────────────────────────────────────
   ProjectItem(
     year: '2026',
-    category: ProjectCategory.openSource,
-    title: const LocalizedText(en: 'My Portfolio (Flutter Web)', ar: 'معرض أعمالي (Flutter Web)'),
+    title: const LocalizedText(en: 'ERPilot', ar: 'ERPilot'),
     description: const LocalizedText(
-      en: 'Bilingual (EN/AR) responsive Flutter Web portfolio with RTL layout, dark/light themes, and CI/CD deployment to GitHub Pages.',
-      ar: 'معرض أعمال ثنائي اللغة (عربي/إنجليزي) مبني بـ Flutter Web مع دعم RTL والوضع الداكن والفاتح والنشر التلقائي عبر GitHub Pages.',
+      en: 'AI-powered business assistant for ERPNext — ask questions in Arabic or English by text or voice and get live charts and source records.',
+      ar: 'مساعد أعمال ذكي لأنظمة ERPNext يتيح الاستعلام بالصوت أو النص بالعربية والإنجليزية مع رسوم بيانية فورية ومصادر البيانات.',
     ),
     role: const LocalizedText(
-      en: 'Author & Maintainer',
-      ar: 'المؤلف والمطور',
+      en: 'Senior Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter أول — تسليم كامل',
     ),
     impact: const LocalizedText(
-      en: 'Open-source Flutter Web showcase with automated GitHub Actions build and widget smoke tests.',
-      ar: 'مشروع مفتوح المصدر بـ Flutter Web مع بناء تلقائي عبر GitHub Actions واختبارات واجهة.',
+      en: 'Delivered natural-language Arabic/English voice and text querying over live ERPNext sales, stock, and customer data.',
+      ar: 'تمكين الاستعلام الصوتي والنصي باللغتين العربية والإنجليزية على بيانات المبيعات والمخزون والعملاء في ERPNext.',
     ),
     features: [
-      _f('Bilingual EN/AR localization with RTL support', 'دعم اللغتين العربية والإنجليزية واتجاه RTL'),
-      _f('Responsive grid & dark/light theming', 'تصميم متجاوب ووضع داكن/فاتح'),
-      _f('Automated GitHub Actions CI/CD to GitHub Pages', 'نشر تلقائي عبر GitHub Actions إلى GitHub Pages'),
+      _f('Bilingual Arabic (incl. Egyptian) & English AI queries', 'استعلامات ذكية بالعربية والمصرية والإنجليزية'),
+      _f('Voice & text assistant interface', 'واجهة مساعد بالصوت والنص'),
+      _f('Interactive live data charts & source citations', 'رسوم بيانية تفاعلية مع عرض مصادر البيانات'),
     ],
-    techStack: const ['Flutter Web', 'Dart', 'Localization', 'GitHub Actions'],
-    githubUrl: 'https://github.com/Mostafa7799/my-portfolio',
-    demoUrl: 'https://mostafa7799.github.io/my-portfolio/',
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    appStoreUrl: 'https://apps.apple.com/us/app/erpilot/id6824801513',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=systems.erpcloud.ai',
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'Class A Distribution', ar: 'Class A Distribution'),
+    description: const LocalizedText(
+      en: 'B2B/distribution e-commerce and ordering app for ClassA, a major Egyptian FMCG manufacturing and logistics company.',
+      ar: 'تطبيق طلب وتوزيع إلكتروني لشركة ClassA الرائدة في تصنيع وتوزيع السلع الاستهلاكية في مصر.',
+    ),
+    role: const LocalizedText(
+      en: 'Senior Flutter Developer — architecture & delivery',
+      ar: 'مطور Flutter أول — البنية والتسليم',
+    ),
+    impact: const LocalizedText(
+      en: 'Streamlined wholesale ordering, catalog browsing, and distribution workflows across iOS and Android.',
+      ar: 'تبسيط طلبات الجملة وتصفح الكتالوج وعمليات التوزيع على iOS و Android.',
+    ),
+    features: [
+      _f('Large-scale FMCG product catalog', 'كتالوج منتجات واسع النطاق'),
+      _f('B2B ordering & distribution tracking', 'طلبات الجملة وتتبع التوزيع'),
+      _f('Real-time ERP inventory sync', 'مزامنة فورية مع مخزون ERP'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    appStoreUrl: 'https://apps.apple.com/us/app/class-a-distribution/id6755358917',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.erpcloudsystems.classaec',
+  ),
+  ProjectItem(
+    year: '2026',
+    title: const LocalizedText(en: 'VWGarage', ar: 'VWGarage'),
+    description: const LocalizedText(
+      en: 'Official HR and employee self-service app for the VWGarage team featuring location-verified check-in/out and timesheet tracking.',
+      ar: 'التطبيق الرسمي للموارد البشرية لفريق VWGarage مع تسجيل الحضور بالموقع الجغرافي ومتابعة ساعات العمل.',
+    ),
+    role: const LocalizedText(
+      en: 'Senior Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter أول — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Digitized daily attendance, correction requests, and timesheet workflows on mobile.',
+      ar: 'رقمنة الحضور اليومي وطلبات التعديل ومتابعة ساعات العمل عبر الموبايل.',
+    ),
+    features: [
+      _f('One-tap location-tagged check-in/out', 'تسجيل حضور وانصراف بنقرة واحدة مع الموقع'),
+      _f('Attendance correction requests', 'طلبات تصحيح الحضور'),
+      _f('Working hours & timesheet tracking', 'متابعة ساعات وجداول العمل'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    appStoreUrl: 'https://apps.apple.com/eg/app/vwgarage/id6831034278',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=ecs.hr.vwgarage',
+  ),
+  ProjectItem(
+    year: '2026',
+    title: const LocalizedText(en: 'Azzar', ar: 'أزار'),
+    description: const LocalizedText(
+      en: 'Mobile ERP and HR companion enabling teams to manage attendance with location tagging and daily operations on the go.',
+      ar: 'رفيق ERP والموارد البشرية على الموبايل لتمكين الفرق من تسجيل الحضور بالموقع وإدارة العمليات اليومية.',
+    ),
+    role: const LocalizedText(
+      en: 'Senior Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter أول — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Brought core ERP and HR workflows into a fast mobile workspace for distributed teams.',
+      ar: 'توفير عمليات ERP والموارد البشرية الأساسية في تجربة موبايل سريعة للفرق.',
+    ),
+    features: [
+      _f('Location-tagged attendance check-in/out', 'تسجيل الحضور والانصراف مع تحديد الموقع'),
+      _f('ERP team operations on mobile', 'إدارة عمليات الفريق من الموبايل'),
+      _f('Company-account SSO & role access', 'تسجيل دخول بحساب الشركة وصلاحيات الأدوار'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    appStoreUrl: 'https://apps.apple.com/us/app/azzar/id6788657627',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=ecs.azzar.hr',
+  ),
+  ProjectItem(
+    year: '2026',
+    title: const LocalizedText(en: 'Taazur', ar: 'تآزر'),
+    description: const LocalizedText(
+      en: 'Modern workforce attendance management app with GPS location verification for check-ins and check-outs.',
+      ar: 'تطبيق حديث لإدارة حضور الموظفين مع التحقق من الموقع الجغرافي عبر GPS.',
+    ),
+    role: const LocalizedText(
+      en: 'Senior Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter أول — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Delivered reliable GPS-verified attendance tracking for business teams.',
+      ar: 'تقديم نظام موثوق لتتبع الحضور المتحقق عبر GPS لفرق العمل.',
+    ),
+    features: [
+      _f('GPS-verified check-in & check-out', 'تسجيل حضور وانصراف موثّق عبر GPS'),
+      _f('Attendance history & logs', 'سجلات وتاريخ الحضور'),
+      _f('Multi-platform iOS & Android release', 'إطلاق متكامل على iOS و Android'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Maps'],
+    appStoreUrl: 'https://apps.apple.com/eg/app/taazur/id6769432036',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.taazur.app',
+  ),
+  ProjectItem(
+    year: '2026',
+    title: const LocalizedText(en: 'Links & Gains', ar: 'Links & Gains'),
+    description: const LocalizedText(
+      en: 'Mobile portal built for the Links & Gains law firm agency to streamline client and internal legal operations.',
+      ar: 'تطبيق بوابة أعمال لمكتب المحاماة Links & Gains لتبسيط العمليات وإدارة المتابعات.',
+    ),
+    role: const LocalizedText(
+      en: 'Senior Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter أول — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Shipped a dedicated iOS and Android mobile experience for legal agency operations.',
+      ar: 'إطلاق تطبيق مخصص على iOS و Android لدعم عمليات مكتب المحاماة.',
+    ),
+    features: [
+      _f('Dedicated client & agency portal', 'بوابة مخصصة للعملاء والمكتب'),
+      _f('Workflow & case tracking', 'متابعة سير العمل والقضايا'),
+      _f('Cross-platform iOS & Android', 'دعم كامل لنظامي iOS و Android'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    appStoreUrl: 'https://apps.apple.com/us/app/links-gains/id6757804234',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.ecs.links.links',
+  ),
+  ProjectItem(
+    year: '2026',
+    title: const LocalizedText(en: 'Resala Academy', ar: 'أكاديمية رسالة'),
+    description: const LocalizedText(
+      en: 'Bilingual online academy app connecting students, families, and teachers with live classrooms, lesson calendars, and messaging.',
+      ar: 'تطبيق أكاديمية تعليمية ثنائي اللغة يربط الطلاب والأسر والمعلمين بالفصول المباشرة وجداول الدروس والمراسلة الفورية.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Delivered live classroom access, structured course calendars, family tracking, and real-time chat.',
+      ar: 'توفير الفصول المباشرة وجداول الدورات ومتابعة الأسرة والمحادثات الفورية.',
+    ),
+    features: [
+      _f('One-tap live classrooms', 'دخول فوري للفصول المباشرة'),
+      _f('Lesson calendars & structured courses', 'جداول الدروس والدورات المنظمة'),
+      _f('Family progress tracking & real-time messaging', 'متابعة الأسرة والمراسلة الفورية'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Firebase'],
+    appStoreUrl: 'https://apps.apple.com/eg/app/resala/id6838242042',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=impact.edu.resala',
+  ),
+  ProjectItem(
+    year: '2025',
+    title: const LocalizedText(en: 'Alwaferah', ar: 'الوفرة'),
+    description: const LocalizedText(
+      en: 'Restaurant POS and operations app for issuing and printing invoices and managing daily transactions.',
+      ar: 'تطبيق نقاط بيع وإدارة للمطاعم لإصدار وطباعة الفواتير وإتمام المعاملات اليومية.',
+    ),
+    role: const LocalizedText(
+      en: 'Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Enabled fast restaurant billing, invoice printing, and daily transaction tracking on mobile.',
+      ar: 'تمكين إصدار الفواتير بسرعة وطباعتها ومتابعة المعاملات اليومية للمطاعم.',
+    ),
+    features: [
+      _f('Restaurant POS & billing', 'نقاط بيع وفواتير المطاعم'),
+      _f('Invoice issuing & thermal printing', 'إصدار الفواتير والطباعة الحرارية'),
+      _f('Transaction management', 'إدارة المعاملات اليومية'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Bluetooth'],
+    appStoreUrl: 'https://apps.apple.com/eg/app/alwaferah/id6742244471',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.soultech.wafrah_erp',
   ),
 
   // ── Under development ────────────────────────────────────────────────────
