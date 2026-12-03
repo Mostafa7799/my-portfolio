@@ -269,6 +269,11 @@ class _HeroContent extends StatelessWidget {
               icon: const Icon(Icons.description_outlined, size: 18),
               label: Text(l10n.t('view_cv')),
             ),
+            OutlinedButton.icon(
+              onPressed: downloadCv,
+              icon: const Icon(Icons.download_rounded, size: 18),
+              label: Text(l10n.t('download_cv')),
+            ),
           ],
         ),
         const SizedBox(height: 26),

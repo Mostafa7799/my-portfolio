@@ -18,11 +18,11 @@ class AppLocalizations {
       'nav_projects': 'Projects',
       'nav_experience': 'Experience',
       'nav_contact': 'Contact',
-      'hero_title': 'Flutter Developer',
+      'hero_title': 'Senior Flutter Developer',
       'hero_greeting': "Hi, I'm",
       'hero_available': 'Available for opportunities',
       'hero_subtitle':
-          'I build high-quality, production-grade mobile apps with Flutter. 20+ apps shipped to the App Store and Google Play, from ERP and CRM systems to e-commerce and HR platforms.',
+          'I architect, scale, and ship production iOS and Android apps with Flutter. 20+ production releases across the App Store, Google Play, and Huawei AppGallery — spanning ERP, fintech/HR, e-commerce, and field-service.',
       'projects_subtitle':
           'A selection of production apps and open-source work — filter by type below.',
       'filter_all': 'All',
@@ -43,7 +43,7 @@ class AppLocalizations {
       'contact_me': 'Contact Me',
       'about_title': 'About Me',
       'about_summary':
-          'Flutter developer with 3+ years of experience delivering high-quality mobile applications. Proven ability to lead projects from concept to deployment while ensuring performance, scalability, and seamless user experience. Successfully published over 20 production apps on the App Store and Google Play.',
+          'Senior Flutter Developer with 4+ years of experience architecting, scaling, and shipping production mobile applications. Led end-to-end delivery of 20+ production releases across the App Store, Google Play, and Huawei AppGallery — driving Clean Architecture standards, modular white-label cores, CI/CD automation, and mobile team mentorship.',
       'skills_title': 'Skills',
       'projects_title': 'Projects',
       'experience_title': 'Experience',
@@ -82,11 +82,11 @@ class AppLocalizations {
       'nav_projects': 'المشاريع',
       'nav_experience': 'الخبرات',
       'nav_contact': 'تواصل',
-      'hero_title': 'مطور Flutter',
+      'hero_title': 'مطور Flutter أول',
       'hero_greeting': 'مرحباً، أنا',
       'hero_available': 'متاح للفرص الجديدة',
       'hero_subtitle':
-          'أبني تطبيقات موبايل عالية الجودة وجاهزة للإنتاج باستخدام Flutter. نشرت 20+ تطبيقاً على App Store و Google Play، من أنظمة ERP و CRM إلى التجارة الإلكترونية ومنصات الموارد البشرية.',
+          'أصمّم وأطوّر تطبيقات موبايل إنتاجية وقابلة للتوسع لنظامي iOS و Android باستخدام Flutter. أكثر من 20 إصداراً إنتاجياً على App Store و Google Play و Huawei AppGallery — في مجالات ERP والموارد البشرية والتجارة الإلكترونية والخدمات الميدانية.',
       'projects_subtitle':
           'مجموعة مختارة من التطبيقات الإنتاجية والأعمال مفتوحة المصدر — صنّف حسب النوع أدناه.',
       'filter_all': 'الكل',
@@ -107,7 +107,7 @@ class AppLocalizations {
       'contact_me': 'تواصل معي',
       'about_title': 'نبذة عني',
       'about_summary':
-          'مطور Flutter بخبرة 3+ سنوات في تطوير تطبيقات موبايل عالية الجودة. قدرة مثبتة على قيادة المشاريع من الفكرة حتى الإطلاق مع ضمان الأداء وقابلية التوسع وتجربة مستخدم سلسة. نشرت أكثر من 20 تطبيقاً إنتاجياً على App Store و Google Play.',
+          'مطور Flutter أول بخبرة تتجاوز 4 سنوات في تصميم وتطوير وإطلاق تطبيقات موبايل إنتاجية عالية الجودة. قدت التسليم الكامل لأكثر من 20 إصداراً إنتاجياً على App Store و Google Play و Huawei AppGallery، مع ترسيخ معايير Clean Architecture وبناء أنوية white-label معيارية وأتمتة CI/CD وتوجيه فرق الموبايل.',
       'skills_title': 'المهارات',
       'projects_title': 'المشاريع',
       'experience_title': 'الخبرات العملية',

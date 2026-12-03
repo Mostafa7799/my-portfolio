@@ -1,31 +1,32 @@
-% Compile this file with **XeLaTeX** (or LuaLaTeX) to support Arabic and Unicode.
+% Compile this file with **XeLaTeX** (or LuaLaTeX / Tectonic) to support Arabic and Unicode.
 % On Overleaf: Menu -> Compiler -> XeLaTeX
 \documentclass[letterpaper,11pt]{article}
 
 % Core layout & typography
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage[usenames,dvipsnames]{color}
+\usepackage{xcolor}
 \usepackage{enumitem}
-\usepackage{fancyhdr}
 \usepackage{tabularx}
+\usepackage{needspace}
 \usepackage{fontawesome5}
 \usepackage[colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black,anchorcolor=black]{hyperref}
 
-% Unicode & Arabic support — requires XeLaTeX or LuaLaTeX
+% Unicode & Arabic support — requires XeLaTeX, LuaLaTeX, or Tectonic
 \usepackage{fontspec}
 \usepackage{polyglossia}
 \setdefaultlanguage{english}
 \setotherlanguage{arabic}
-\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\IfFontExistsTF{Amiri}{
+  \newfontfamily\arabicfont[Script=Arabic]{Amiri}
+}{
+  \newfontfamily\arabicfont[Script=Arabic]{Damascus}
+}
 
 % Page style — no headers/footers (ATS parsers often skip running
 % header/footer content, so all real content stays in the body).
 \hypersetup{pdfborder=0 0 0}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+\pagestyle{empty}
 
 % Margins
 \addtolength{\oddsidemargin}{-0.6in}
@@ -40,8 +41,8 @@
 \setlength{\tabcolsep}{0in}
 
 % Section styling — plain bold caps heading + rule; standard section
-% names below (Summary / Experience / Education / Skills) are the ones
-% most ATS parsers are trained to recognize.
+% names below (Summary / Experience / Projects / Education / Skills)
+% are the ones most ATS parsers are trained to recognize.
 \titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
 
 % ---------- Custom commands ----------
@@ -53,21 +54,20 @@
     \textit{\small #3} & \textit{\small #4} \\
   \end{tabular*}\vspace{-7pt}
 }
-\newcommand{\resumeProjectHeading}[2]{\item\begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r} \small #1 & \textbf{\small #2} \\ \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeProjectHeading}[2]{\needspace{4\baselineskip}\item\begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r} \small #1 & \textbf{\small #2} \\ \end{tabular*}\vspace{-7pt}}
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in,label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \begin{document}
 
 % ---------- Header ----------
 % Plain text, pipe-separated contact line — no info is carried only by
-% an icon glyph, so nothing is lost if a parser strips the FontAwesome
-% glyphs during text extraction.
+% an icon glyph, so nothing is lost if a parser strips FontAwesome glyphs.
 \begin{center}
   {\Huge \scshape Mostafa Mahmoud}\\[2pt]
-  {\Large Flutter Developer}\\[4pt]
+  {\Large Senior Flutter Developer}\\[4pt]
   \small
   Cairo, Egypt
   \ $\vert$\ \faPhone\ +20 102 406 7613
@@ -80,37 +80,35 @@
 % ---------- Summary ----------
 \section{Summary}
 \resumeSubHeadingListStart
-  \resumeItem{Flutter Developer with \textbf{3+ years of experience} delivering high-quality, production-grade mobile applications for iOS and Android. Proven ability to lead projects from concept to deployment while ensuring performance, scalability, and a seamless user experience.}
-  \resumeItem{Successfully \textbf{published 20+ production apps} on the \textbf{App Store} and \textbf{Google Play}, owning the complete development lifecycle — planning, implementation, testing, optimization, and release.}
+  \resumeItem{Senior Flutter Developer with \textbf{4+ years of experience} architecting, scaling, and shipping production iOS and Android applications across ERP, fintech/HR, e-commerce, and field-service domains.}
+  \resumeItem{Led end-to-end delivery of \textbf{20+ production releases} across the \textbf{App Store}, \textbf{Google Play}, and \textbf{Huawei AppGallery}, driving Clean Architecture standards, modular white-label cores, CI/CD automation, and mobile team mentorship.}
 \resumeSubHeadingListEnd
 
 % ---------- Experience ----------
 \section{Experience}
 \resumeSubHeadingListStart
-  \resumeSubheading{ERPCloud.Systems}{Jun 2023 -- Present}{Flutter Developer — Full Time}{Cairo, Egypt}
+  \resumeSubheading{ERPCloud.Systems}{Jun 2023 -- Present}{Senior Flutter Developer / Mobile Team Lead — Full Time}{Cairo, Egypt}
   \resumeItemListStart
-    \resumeItem{Developed and maintained production mobile apps in Flutter; shipped new features and improved UX.}
-    \resumeItem{Managed end-to-end delivery from concept to store launch, ensuring quality and timely release.}
-    \resumeItem{Enhanced key applications such as NextApp, Alkhabbaz, and ClassA through data-driven feature updates and UX improvements guided by user feedback and analytics.}
-    \resumeItem{Ensured high code quality through unit testing, clean architecture, and continuous code review and refactoring.}
-    \resumeItem{Leading the mobile department, setting architectural standards and reviewing pull requests across the team.}
-    \resumeItem{Mentoring junior developers and coordinating sprint planning to keep delivery predictable across apps.}
+    \resumeItem{Lead the mobile engineering team, establishing Clean Architecture standards, state management conventions, and pull-request review guidelines across multiple production apps.}
+    \resumeItem{Architect a modular white-label ERP core powering flagship products including \textbf{NextApp}, \textbf{Eldossary}, \textbf{Alkhabbaz}, and \textbf{ClassA}, accelerating new client rollouts and reducing duplicated code.}
+    \resumeItem{Own end-to-end delivery from technical design to store release, enforcing unit testing, performance profiling, and analytics-driven UX improvements.}
+    \resumeItem{Mentor junior Flutter engineers and coordinate sprint planning to keep cross-app delivery predictable.}
   \resumeItemListEnd
 
   \resumeSubheading{IMPACT}{Oct 2024 -- Present}{Flutter Developer — Part Time}{Cairo, Egypt}
   \resumeItemListStart
-    \resumeItem{Built HR and attendance apps that automated workflows and improved employee efficiency.}
-    \resumeItem{Developed POS solutions with intuitive UIs and reliable performance to support daily operations.}
+    \resumeItem{Architect and build HR and attendance applications that automate workforce workflows, check-in tracking, and operational reporting.}
+    \resumeItem{Develop reliable POS mobile solutions with responsive UIs and offline-resilient order handling for daily retail operations.}
   \resumeItemListEnd
 
   \resumeSubheading{3C}{Jun 2023 -- Dec 2024}{Flutter Instructor}{Cairo, Egypt}
   \resumeItemListStart
-    \resumeItem{Taught Dart fundamentals and the Flutter framework; guided hands-on projects and debugging sessions.}
+    \resumeItem{Taught Dart fundamentals, OOP, and Flutter architecture; mentored students through hands-on production-style projects and live debugging sessions.}
   \resumeItemListEnd
 
   \resumeSubheading{Techno Space}{Jun 2022 -- Dec 2022}{Flutter Developer — Intern}{Cairo, Egypt}
   \resumeItemListStart
-    \resumeItem{Collaborated using Git and GitHub; built IoT and e-commerce demo apps; strengthened teamwork and project ownership.}
+    \resumeItem{Collaborated via Git and GitHub to build IoT and e-commerce Flutter prototypes integrating REST APIs and real-time device controls.}
   \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -120,66 +118,53 @@
 \resumeSubHeadingListStart
   \resumeProjectHeading{\textbf{Next App} \small(\href{https://apps.apple.com/us/app/nextapp-ecs/id6449401732}{App Store} / \href{https://play.google.com/store/apps/details?id=mobi.nextapp.next_app}{Google Play})}{}
   \resumeItemListStart
-    \resumeItem{Developed a mobile version of ERPNext, enabling seamless access to ERP functionalities on the go.}
-    \resumeItem{Implemented real-time inventory, customer insights, and sales tracking; improved UI and stability.}
+    \resumeItem{Developed a production mobile ERPNext client enabling real-time inventory, sales tracking, and customer analytics dashboards on iOS and Android.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{Eldossary} \small(\href{https://play.google.com/store/apps/details?id=ecs.nextapp.eldossary}{Google Play})}{}
+  \resumeItemListStart
+    \resumeItem{Delivered a white-label enterprise business application for a Saudi client on top of a shared modular Flutter ERP core with Clean Architecture.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{MyDEFI} \small(\href{https://apps.apple.com/us/app/mydefi/id6776258603}{App Store})}{}
+  \resumeItemListStart
+    \resumeItem{Delivered an HR self-service iOS application supporting payslips, leave requests, attendance tracking, and salary advance workflows via REST APIs.}
   \resumeItemListEnd
 
   \resumeProjectHeading{\textbf{ECS} \small(\href{https://apps.apple.com/us/app/ecs/id6740812589}{App Store} / \href{https://play.google.com/store/apps/details?id=com.erpcloud.systems.app}{Google Play})}{}
   \resumeItemListStart
-    \resumeItem{Built ERPCloud.Systems' internal ERP app to simplify employee operations and HR management.}
-    \resumeItem{Implemented task management, attendance logging, and automated timesheet tracking with admin dashboards.}
+    \resumeItem{Built ERPCloud.Systems' internal ERP and HR platform with task management, attendance logging, automated timesheets, Firebase notifications, and admin dashboards.}
   \resumeItemListEnd
 
   \resumeProjectHeading{\textbf{TRENDY Store} \small(\href{https://apps.apple.com/us/app/treandy/id6745932547}{App Store})}{}
   \resumeItemListStart
-    \resumeItem{Aggregated products from 100+ fashion brands and synced listings; integrated order and shipping modules.}
+    \resumeItem{Engineered a multi-brand fashion aggregator syncing 100+ brands with unified checkout, order tracking, and shipping integrations.}
   \resumeItemListEnd
 
   \resumeProjectHeading{\textbf{Khadamati (\textarabic{خدماتي})} \small(\href{https://apps.apple.com/us/app/id6741025115}{App Store})}{}
   \resumeItemListStart
-    \resumeItem{HR and attendance app for The Equestrian Authority of Saudi Arabia, with live GPS tracking and geofencing.}
+    \resumeItem{Delivered an HR and attendance app for The Equestrian Authority of Saudi Arabia featuring live GPS tracking and geofenced check-in/check-out.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{Elsherbiny Brothers} \small(\href{https://apps.apple.com/us/app/elsherbiny-brothers/id6752607185}{App Store})}{}
+  \resumeItemListStart
+    \resumeItem{Owned end-to-end mobile delivery of a retail e-commerce application for a 40+ year heritage lighting brand.}
   \resumeItemListEnd
 
   \resumeProjectHeading{\textbf{Pure Power} \small(\href{https://apps.apple.com/us/app/pure-power/id6752708303}{App Store})}{}
   \resumeItemListStart
-    \resumeItem{CRM for managing maintenance visits, with scheduling, progress tracking, and automated reports.}
-  \resumeItemListEnd
-
-  \resumeProjectHeading{\textbf{Shari} \small(\href{https://play.google.com/store/apps/details?id=com.soultech.shari}{Google Play})}{}
-  \resumeItemListStart
-    \resumeItem{Loan management app with categorized records, automated reminders, and secure sharing.}
-  \resumeItemListEnd
-
-  \resumeProjectHeading{\textbf{EAT} \small(\href{https://apps.apple.com/us/app/e-a-t/id6642673181}{App Store})}{}
-  \resumeItemListStart
-    \resumeItem{E-commerce app with guest mode and an offline cart; streamlined checkout experience.}
+    \resumeItem{Built a field-service CRM for scheduling maintenance visits, tracking technician progress, and generating automated service reports.}
   \resumeItemListEnd
 
   \resumeProjectHeading{\textbf{Alkhabbaz} \small(\href{https://play.google.com/store/apps/details?id=com.alkhabbaz.system}{Google Play})}{}
   \resumeItemListStart
-    \resumeItem{Sales app with real-time stock validation and Bluetooth invoice printing.}
+    \resumeItem{Enhanced a production sales app with real-time stock validation and Bluetooth thermal invoice printing.}
   \resumeItemListEnd
 
-  \resumeProjectHeading{\textbf{Future Academy}}{}
+  \resumeProjectHeading{\textbf{Asen} \small(\href{https://github.com/Mostafa7799/Asen}{GitHub})}{}
   \resumeItemListStart
-    \resumeItem{Sports academy app with tailored interfaces for managers and captains; player data management, subscriptions, and training insights.}
+    \resumeItem{Implemented 10+ medical platform features including patient management, X-ray and report uploads, payment gateway integration, and WebRTC video/audio consultations.}
   \resumeItemListEnd
-
-  \resumeProjectHeading{\textbf{Asen}}{}
-  \resumeItemListStart
-    \resumeItem{Added 10+ features to a medical platform, including patient management, payments, and video/audio calls.}
-  \resumeItemListEnd
-
-  \resumeProjectHeading{\textbf{CLOTH IT}}{}
-  \resumeItemListStart
-    \resumeItem{Multi-vendor e-commerce platform with admin and vendor dashboards and a scalable architecture.}
-  \resumeItemListEnd
-\resumeSubHeadingListEnd
-
-% ---------- Education ----------
-\section{Education}
-\resumeSubHeadingListStart
-  \resumeSubheading{Modern University for Technology and Information (MTI)}{2018 -- 2021}{Bachelor of Computers \& Artificial Intelligence}{Cairo, Egypt}
 \resumeSubHeadingListEnd
 
 % ---------- Skills ----------
@@ -188,24 +173,23 @@
 \section{Skills}
 \resumeSubHeadingListStart
   \resumeItem{\textbf{Languages:} Dart, Python, Java (SE), C++}
-  \resumeItem{\textbf{Frameworks \& Platforms:} Flutter, Firebase, REST APIs}
-  \resumeItem{\textbf{Architecture \& Practices:} Clean Architecture, SOLID Principles, Object-Oriented Programming (OOP), State Management, Unit Testing, CI/CD-friendly Development, Database Design}
-  \resumeItem{\textbf{Tools:} Git, GitHub}
+  \resumeItem{\textbf{Mobile \& Frameworks:} Flutter (iOS, Android, Web), Firebase (Auth, Firestore, FCM), REST APIs, Dio, Localization (l10n / RTL)}
+  \resumeItem{\textbf{State Management \& Architecture:} BLoC / Cubit, Riverpod, Provider, Clean Architecture, SOLID Principles, OOP, Dependency Injection (GetIt)}
+  \resumeItem{\textbf{Integrations \& Storage:} Maps \& Geofencing, WebRTC, Bluetooth Printing, Payment Gateways, Deep Linking, Hive, SharedPreferences, SQLite}
+  \resumeItem{\textbf{Engineering \& DevOps:} Unit Testing, CI/CD (Codemagic, GitHub Actions), App Store / Google Play Deployment, Git, GitHub}
 \resumeSubHeadingListEnd
 
-% ---------- Courses & Training ----------
-\section{Courses \& Training}
+% ---------- Education ----------
+\section{Education}
 \resumeSubHeadingListStart
-  \resumeItem{Flutter \& Dart Development Course}
-  \resumeItem{Flutter Clean Architecture}
-  \resumeItem{AI in INSTANT}
+  \resumeSubheading{Modern University for Technology and Information (MTI)}{2018 -- 2021}{Bachelor of Computers \& Artificial Intelligence}{Cairo, Egypt}
 \resumeSubHeadingListEnd
 
 % ---------- Languages ----------
 \section{Languages}
 \resumeSubHeadingListStart
   \resumeItem{\textbf{Arabic} — Native}
-  \resumeItem{\textbf{English} — Very Good}
+  \resumeItem{\textbf{English} — Professional Working Proficiency}
 \resumeSubHeadingListEnd
 
 \end{document}

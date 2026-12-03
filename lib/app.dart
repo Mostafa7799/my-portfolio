@@ -18,7 +18,7 @@ class PortfolioApp extends StatelessWidget {
       builder: (context, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Mostafa Mahmoud — Flutter Developer',
+          title: 'Mostafa Mahmoud — Senior Flutter Developer',
           locale: controller.locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [

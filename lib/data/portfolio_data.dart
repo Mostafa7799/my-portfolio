@@ -3,17 +3,26 @@ import '../models/portfolio_models.dart';
 const skills = [
   'Flutter',
   'Dart',
-  'REST APIs',
-  'Firebase',
-  'State Management',
-  'Unit Testing',
+  'BLoC / Cubit',
+  'Riverpod',
+  'Provider',
   'Clean Architecture',
   'SOLID / OOP',
+  'GetIt (DI)',
+  'REST APIs',
+  'Dio',
+  'Firebase',
+  'Maps & Geofencing',
+  'WebRTC',
+  'Bluetooth Printing',
+  'Payment Gateways',
+  'Hive / SQLite',
+  'Localization (l10n / RTL)',
+  'Unit Testing',
+  'CI/CD (Codemagic / GitHub Actions)',
   'Git / GitHub',
-  'CI/CD',
   'Python',
   'Java SE',
-  'Database Design',
 ];
 
 // Small helper aliases to keep the feature lists below readable.
@@ -212,28 +221,6 @@ final projects = <ProjectItem>[
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.alkhabbaz.system',
   ),
   ProjectItem(
-    title: const LocalizedText(en: 'Future Academy', ar: 'فيوتشر أكاديمي'),
-    description: const LocalizedText(
-      en: 'Sports academy app with tailored interfaces for managers and captains, player data management, and training insights.',
-      ar: 'تطبيق أكاديمية رياضية بواجهات مخصصة للمديرين والكابتن وإدارة بيانات اللاعبين.',
-    ),
-    role: const LocalizedText(
-      en: 'Flutter Developer — full feature ownership',
-      ar: 'مطور Flutter — مسؤولية كاملة',
-    ),
-    impact: const LocalizedText(
-      en: 'Streamlined academy management with role-based dashboards and subscription tracking.',
-      ar: 'تبسيط إدارة الأكاديمية بلوحات تحكم حسب الدور ومتابعة الاشتراكات.',
-    ),
-    features: [
-      _f('Role-based dashboards (manager / captain)', 'لوحات تحكم حسب الدور (مدير / كابتن)'),
-      _f('Player data management', 'إدارة بيانات اللاعبين'),
-      _f('Training insights', 'رؤى وتحليلات التدريب'),
-      _f('Subscription tracking', 'متابعة الاشتراكات'),
-    ],
-    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
-  ),
-  ProjectItem(
     title: const LocalizedText(en: 'Asen', ar: 'آسن'),
     description: const LocalizedText(
       en: 'Medical platform with patient management, payments, and video/audio consultation calls.',
@@ -244,38 +231,17 @@ final projects = <ProjectItem>[
       ar: 'مطور Flutter — إضافة ميزات',
     ),
     impact: const LocalizedText(
-      en: 'Added 10+ features including patient management, payments, and video/audio calls.',
-      ar: 'إضافة 10+ ميزات تشمل إدارة المرضى والمدفوعات والاستشارات عبر الفيديو.',
+      en: 'Implemented 10+ features including patient management, X-ray uploads, payment gateway integration, and WebRTC calls.',
+      ar: 'تنفيذ 10+ ميزات تشمل إدارة المرضى ورفع الأشعة وبوابة الدفع ومكالمات WebRTC.',
     ),
     features: [
-      _f('Patient management', 'إدارة المرضى'),
-      _f('In-app payments', 'مدفوعات داخل التطبيق'),
+      _f('Patient management & X-ray/report uploads', 'إدارة المرضى ورفع الأشعة والتقارير'),
+      _f('In-app payment gateway integration', 'تكامل بوابات الدفع داخل التطبيق'),
       _f('Video & audio consultations (WebRTC)', 'استشارات فيديو وصوت (WebRTC)'),
       _f('10+ features delivered', 'أكثر من 10 ميزات مُنجزة'),
     ],
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'WebRTC'],
-  ),
-  ProjectItem(
-    title: const LocalizedText(en: 'CLOTH IT', ar: 'كلوث إت'),
-    description: const LocalizedText(
-      en: 'Multi-vendor e-commerce platform with admin and vendor dashboards and scalable architecture.',
-      ar: 'منصة تجارة إلكترونية متعددة البائعين مع لوحات تحكم للمسؤولين والبائعين.',
-    ),
-    role: const LocalizedText(
-      en: 'Flutter Developer — architecture & implementation',
-      ar: 'مطور Flutter — البنية والتنفيذ',
-    ),
-    impact: const LocalizedText(
-      en: 'Designed scalable multi-vendor architecture supporting admin and vendor role management.',
-      ar: 'تصميم بنية متعددة البائعين قابلة للتوسع تدعم إدارة أدوار المسؤولين والبائعين.',
-    ),
-    features: [
-      _f('Multi-vendor marketplace', 'سوق متعدد البائعين'),
-      _f('Separate admin & vendor dashboards', 'لوحات منفصلة للمسؤول والبائع'),
-      _f('Role & permission management', 'إدارة الأدوار والصلاحيات'),
-      _f('Scalable architecture', 'بنية قابلة للتوسع'),
-    ],
-    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    githubUrl: 'https://github.com/Mostafa7799/Asen',
   ),
   ProjectItem(
     year: '2025',
@@ -349,6 +315,33 @@ final projects = <ProjectItem>[
     techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
     assetIcon: 'assets/images/eldossary.png',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=ecs.nextapp.eldossary',
+  ),
+
+  // ── Open source ──────────────────────────────────────────────────────────
+  ProjectItem(
+    year: '2026',
+    category: ProjectCategory.openSource,
+    title: const LocalizedText(en: 'My Portfolio (Flutter Web)', ar: 'معرض أعمالي (Flutter Web)'),
+    description: const LocalizedText(
+      en: 'Bilingual (EN/AR) responsive Flutter Web portfolio with RTL layout, dark/light themes, and CI/CD deployment to GitHub Pages.',
+      ar: 'معرض أعمال ثنائي اللغة (عربي/إنجليزي) مبني بـ Flutter Web مع دعم RTL والوضع الداكن والفاتح والنشر التلقائي عبر GitHub Pages.',
+    ),
+    role: const LocalizedText(
+      en: 'Author & Maintainer',
+      ar: 'المؤلف والمطور',
+    ),
+    impact: const LocalizedText(
+      en: 'Open-source Flutter Web showcase with automated GitHub Actions build and widget smoke tests.',
+      ar: 'مشروع مفتوح المصدر بـ Flutter Web مع بناء تلقائي عبر GitHub Actions واختبارات واجهة.',
+    ),
+    features: [
+      _f('Bilingual EN/AR localization with RTL support', 'دعم اللغتين العربية والإنجليزية واتجاه RTL'),
+      _f('Responsive grid & dark/light theming', 'تصميم متجاوب ووضع داكن/فاتح'),
+      _f('Automated GitHub Actions CI/CD to GitHub Pages', 'نشر تلقائي عبر GitHub Actions إلى GitHub Pages'),
+    ],
+    techStack: const ['Flutter Web', 'Dart', 'Localization', 'GitHub Actions'],
+    githubUrl: 'https://github.com/Mostafa7799/my-portfolio',
+    demoUrl: 'https://mostafa7799.github.io/my-portfolio/',
   ),
 
   // ── Under development ────────────────────────────────────────────────────
@@ -427,22 +420,19 @@ const experiences = [
   ExperienceItem(
     company: 'ERPCloud.Systems',
     title: LocalizedText(
-      en: 'Flutter Developer — Full Time',
-      ar: 'مطور Flutter — دوام كامل',
+      en: 'Senior Flutter Developer / Mobile Team Lead — Full Time',
+      ar: 'مطور Flutter أول / قائد فريق الموبايل — دوام كامل',
     ),
     period: LocalizedText(en: 'Jun 2023 – Present', ar: 'يونيو ٢٠٢٣ – حتى الآن'),
     summary: LocalizedText(
-      en: 'Developed and maintained production mobile apps in Flutter; shipped new features and improved UX. '
-          'Managed end-to-end delivery from concept to store launch. Enhanced key applications such as '
-          'NextApp, Alkhabbaz, and ClassA through data-driven feature updates and UX improvements. '
-          'Ensured high code quality through unit testing, clean architecture, and continuous code review. '
-          'Leading the mobile department, setting architectural standards and reviewing team pull requests. '
-          'Mentoring junior developers and coordinating sprint planning to keep delivery predictable across apps.',
-      ar: 'تطوير وصيانة تطبيقات موبايل إنتاجية بـ Flutter وإطلاق ميزات جديدة وتحسين تجربة المستخدم. '
-          'إدارة دورة التسليم الكاملة من الفكرة إلى المتجر. تطوير تطبيقات NextApp وAlkhabbaz وClassA. '
-          'ضمان جودة الكود عبر الاختبارات الوحدوية والبنية النظيفة ومراجعة الكود المستمرة. '
-          'قيادة قسم الموبايل وتحديد المعايير المعمارية ومراجعة طلبات الدمج (Pull Requests) لفريق العمل. '
-          'توجيه المطورين الجدد وتنظيم تخطيط السبرنتات لضمان انتظام التسليم عبر جميع التطبيقات.',
+      en: 'Lead the mobile engineering team, establishing Clean Architecture standards, state management conventions, and PR review guidelines across multiple production apps. '
+          'Architect a modular white-label ERP core powering flagship products including NextApp, Eldossary, Alkhabbaz, and ClassA, accelerating new client rollouts and reducing duplicated code. '
+          'Own end-to-end delivery from technical design to store release, enforcing unit testing, performance profiling, and analytics-driven UX improvements. '
+          'Mentor junior Flutter engineers and coordinate sprint planning to keep cross-app delivery predictable.',
+      ar: 'قيادة فريق هندسة الموبايل وترسيخ معايير Clean Architecture وإدارة الحالة ومراجعة طلبات الدمج (PRs) عبر تطبيقات الإنتاج. '
+          'تصميم نواة ERP معيارية قابلة لإعادة التخصيص (White-label) تشغّل تطبيقات رئيسية مثل NextApp و Eldossary و Alkhabbaz و ClassA مما سرّع إطلاق تطبيقات العملاء وقلّل تكرار الكود. '
+          'إدارة دورة التسليم الكاملة من التصميم التقني حتى النشر على المتاجر مع الالتزام بالاختبارات الوحدوية وتحسين الأداء وتجربة المستخدم. '
+          'توجيه مطوري Flutter المبتدئين وتنسيق تخطيط السبرنتات لضمان انتظام التسليم.',
     ),
   ),
   ExperienceItem(
@@ -453,10 +443,10 @@ const experiences = [
     ),
     period: LocalizedText(en: 'Oct 2024 – Present', ar: 'أكتوبر ٢٠٢٤ – حتى الآن'),
     summary: LocalizedText(
-      en: 'Built HR/attendance apps that automated workflows and improved employee efficiency. '
-          'Developed POS solutions with intuitive UIs and reliable performance.',
-      ar: 'بناء تطبيقات الحضور والموارد البشرية التي تؤتمت سير العمل وحسّنت كفاءة الموظفين. '
-          'تطوير حلول نقاط البيع بواجهات سهلة الاستخدام وأداء موثوق.',
+      en: 'Architect and build HR and attendance applications that automate workforce workflows, check-in tracking, and operational reporting. '
+          'Develop reliable POS mobile solutions with responsive UIs and offline-resilient order handling for daily retail operations.',
+      ar: 'تصميم وبناء تطبيقات الحضور والموارد البشرية لأتمتة سير العمل وتتبع الحضور والتقارير التشغيلية. '
+          'تطوير حلول نقاط بيع (POS) موثوقة بواجهات متجاوبة ومعالجة طلبات مرنة حتى عند انقطاع الاتصال.',
     ),
   ),
   ExperienceItem(
@@ -467,8 +457,8 @@ const experiences = [
     ),
     period: LocalizedText(en: 'Jun 2023 – Dec 2024', ar: 'يونيو ٢٠٢٣ – ديسمبر ٢٠٢٤'),
     summary: LocalizedText(
-      en: 'Taught Dart fundamentals and Flutter framework to students; guided hands-on projects and debugging sessions.',
-      ar: 'تدريس أساسيات Dart وإطار Flutter للطلاب مع توجيه مشاريع عملية وجلسات تصحيح الأخطاء.',
+      en: 'Taught Dart fundamentals, OOP, and Flutter architecture; mentored students through hands-on production-style projects and live debugging sessions.',
+      ar: 'تدريس أساسيات Dart والبرمجة كائنية التوجه وبنية Flutter، وتوجيه الطلاب في مشاريع عملية وجلسات تصحيح الأخطاء.',
     ),
   ),
   ExperienceItem(
@@ -479,8 +469,8 @@ const experiences = [
     ),
     period: LocalizedText(en: 'Jun 2022 – Dec 2022', ar: 'يونيو ٢٠٢٢ – ديسمبر ٢٠٢٢'),
     summary: LocalizedText(
-      en: 'Collaborated using Git/GitHub; built IoT and E-Commerce demo apps; strengthened teamwork and project ownership.',
-      ar: 'العمل الجماعي باستخدام Git/GitHub وبناء تطبيقات IoT والتجارة الإلكترونية التجريبية.',
+      en: 'Collaborated via Git and GitHub to build IoT and e-commerce Flutter prototypes integrating REST APIs and real-time device controls.',
+      ar: 'التعاون عبر Git و GitHub لبناء نماذج تطبيقات IoT والتجارة الإلكترونية بـ Flutter مع تكامل REST APIs والتحكم اللحظي بالأجهزة.',
     ),
   ),
 ];

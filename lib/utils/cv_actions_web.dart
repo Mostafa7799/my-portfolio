@@ -8,7 +8,7 @@ void openCvInNewTab() {
 
 void downloadCv() {
   final anchor = html.AnchorElement(href: _cvPath)
-    ..download = 'Mostafa_Mahmoud_Flutter_Developer.pdf'
+    ..download = 'Mostafa_Mahmoud_Senior_Flutter_Developer.pdf'
     ..style.display = 'none';
   html.document.body?.append(anchor);
   anchor.click();

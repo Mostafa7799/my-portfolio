@@ -77,7 +77,7 @@ class _ExperienceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 20, bottom: 24),
+      padding: const EdgeInsetsDirectional.only(start: 20, bottom: 24),
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(

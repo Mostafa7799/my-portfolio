@@ -23,8 +23,10 @@ void main() {
     final controller = AppSettingsController();
     await pumpAtDesktop(tester, PortfolioApp(controller: controller));
 
+    expect(find.text('Senior Flutter Developer'), findsOneWidget);
     expect(find.text('View Projects'), findsOneWidget);
     expect(find.text('View CV'), findsOneWidget);
+    expect(find.text('Download CV'), findsOneWidget);
   });
 
   testWidgets('supports Arabic locale rendering', (tester) async {
@@ -42,6 +44,7 @@ void main() {
 
     // Filter chips include the count suffix, so match by prefix.
     expect(find.textContaining('All'), findsWidgets);
-    expect(find.textContaining('Open Source'), findsWidgets);
+    expect(find.textContaining('Published · 12'), findsOneWidget);
+    expect(find.textContaining('Open Source · 1'), findsOneWidget);
   });
 }

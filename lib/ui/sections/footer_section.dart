@@ -23,6 +23,7 @@ class FooterSection extends StatelessWidget {
         ),
       ),
       child: SectionWrapper(
+        reveal: false,
         child: Column(
           children: [
             Row(

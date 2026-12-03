@@ -36,7 +36,7 @@ class AboutSection extends StatelessWidget {
             runSpacing: 16,
             children: [
               _StatBadge(
-                  target: 3, suffix: '+', label: l10n.t('stat_years'), primary: primary),
+                  target: 4, suffix: '+', label: l10n.t('stat_years'), primary: primary),
               _StatBadge(
                   target: 20, suffix: '+', label: l10n.t('stat_apps'), primary: primary),
               _StatBadge(

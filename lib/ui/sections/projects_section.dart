@@ -27,9 +27,13 @@ class _ProjectsSectionState extends State<ProjectsSection> {
       case _Filter.all:
         return projects;
       case _Filter.published:
-        return projects.where((p) => p.isPublished).toList();
+        return projects
+            .where((p) => p.isPublished && !p.underDevelopment)
+            .toList();
       case _Filter.openSource:
-        return projects.where((p) => !p.isPublished).toList();
+        return projects
+            .where((p) => p.category == ProjectCategory.openSource)
+            .toList();
     }
   }
 
@@ -42,8 +46,10 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         : width < 1100
             ? 2
             : 3;
-    final publishedCount = projects.where((p) => p.isPublished).length;
-    final openCount = projects.length - publishedCount;
+    final publishedCount =
+        projects.where((p) => p.isPublished && !p.underDevelopment).length;
+    final openCount =
+        projects.where((p) => p.category == ProjectCategory.openSource).length;
 
     return SectionWrapper(
       background: Theme.of(context).colorScheme.surfaceContainerLowest,
