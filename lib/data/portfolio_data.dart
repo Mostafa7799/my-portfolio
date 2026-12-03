@@ -323,6 +323,31 @@ final projects = <ProjectItem>[
 
   ProjectItem(
     year: '2026',
+    title: const LocalizedText(en: 'NTRA Employees App', ar: 'تطبيق موظفي الجهاز القومي لتنظيم الاتصالات'),
+    description: const LocalizedText(
+      en: 'Official HR self-service app for the National Telecom Regulatory Authority (NTRA) with attendance, leaves, manager approvals, room booking, and biometric unlock.',
+      ar: 'التطبيق الرسمي للخدمة الذاتية لموظفي الجهاز القومي لتنظيم الاتصالات (NTRA) للحضور والإجازات واعتمادات المديرين وحجز القاعات وبصمة الوجه/الإصبع.',
+    ),
+    role: const LocalizedText(
+      en: 'Senior Flutter Developer — end-to-end delivery',
+      ar: 'مطور Flutter أول — تسليم كامل',
+    ),
+    impact: const LocalizedText(
+      en: 'Delivered bilingual (EN/AR) employee self-service workflows with Face ID/fingerprint unlock for Egypt\'s telecom regulator.',
+      ar: 'تقديم خدمات الموارد البشرية الذاتية ثنائية اللغة (عربي/إنجليزي) مع فتح التطبيق بالبصمة للجهاز القومي لتنظيم الاتصالات.',
+    ),
+    features: [
+      _f('Attendance reports, leaves & mission requests', 'تقارير الحضور والإجازات وطلبات المأموريات'),
+      _f('Manager approvals & My Team leave view', 'اعتمادات المديرين ومتابعة إجازات الفريق'),
+      _f('Meeting room booking & internal news/benefits', 'حجز قاعات الاجتماعات والأخبار والمزايا'),
+      _f('Bilingual EN/AR & biometric authentication', 'دعم العربية والإنجليزية والمصادقة البيومترية'),
+    ],
+    techStack: const ['Flutter', 'Dart', 'REST APIs', 'Clean Architecture'],
+    appStoreUrl: 'https://apps.apple.com/eg/app/ntra-employees-app/id6812388511',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.ntra.employees',
+  ),
+  ProjectItem(
+    year: '2026',
     title: const LocalizedText(en: 'ERPilot', ar: 'ERPilot'),
     description: const LocalizedText(
       en: 'AI-powered business assistant for ERPNext — ask questions in Arabic or English by text or voice and get live charts and source records.',

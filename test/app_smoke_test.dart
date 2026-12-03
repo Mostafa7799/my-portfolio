@@ -43,8 +43,8 @@ void main() {
     await pumpAtDesktop(tester, PortfolioApp(controller: controller));
 
     // Filter chips include the count suffix; Open Source tab is removed.
-    expect(find.textContaining('All · 23'), findsOneWidget);
-    expect(find.textContaining('Published · 20'), findsOneWidget);
+    expect(find.textContaining('All · 24'), findsOneWidget);
+    expect(find.textContaining('Published · 21'), findsOneWidget);
     expect(find.textContaining('Open Source'), findsNothing);
   });
 }
